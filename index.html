@@ -199,6 +199,31 @@ canvas.hal{width:100%;height:100%;transform:none}
 body.gl .intro>p{color:var(--cream);opacity:calc(.9 - var(--p)*6);font-size:clamp(17px,1.7vw,24px)}
 .people{margin-top:26px}
 /* the wall: a dark room, the camera passes the paintings, one picture light at a time */
+/* poster: a backlit one-sheet standing in the dark room */
+.bill{perspective:1500px;overflow:hidden;background:#050304;--e:clamp(0,calc(var(--p)*2.4),1)}
+.bill .spill{position:absolute;inset:-12%;background:url(media/addiction-poster.jpg) 30% 50%/70% auto no-repeat;filter:blur(110px) saturate(1.7);opacity:calc(.07 + var(--e)*.24);pointer-events:none;-webkit-mask-image:radial-gradient(ellipse 60% 75% at 34% 50%,#000,transparent 78%);mask-image:radial-gradient(ellipse 60% 75% at 34% 50%,#000,transparent 78%)}
+.bill .stand{position:relative;margin:0;flex:none;transform-style:preserve-3d;transform:translateX(calc((1 - var(--e))*-9vw)) rotateY(calc(50deg - var(--e)*56deg + var(--tx,0)*7deg)) rotateX(calc(var(--ty,0)*-5deg));transform-origin:50% 60%;will-change:transform}
+.bill .sheet{position:relative;display:block;padding:9px;background:linear-gradient(160deg,#1c1213,#070405);border-radius:2px;box-shadow:0 0 0 1px rgba(255,220,190,.07),0 0 70px rgba(239,48,56,.45),0 0 190px rgba(239,48,56,.28),-30px 40px 80px rgba(0,0,0,.8)}
+.bill .sheet img,.bill .refl img{display:block;height:min(66vh,56vw);width:auto;box-shadow:none}
+.bill.on .sheet img{animation:lightbox 1.15s linear both}
+@keyframes lightbox{0%{filter:brightness(.06) saturate(.3)}9%{filter:brightness(1.25)}13%{filter:brightness(.18) saturate(.4)}24%{filter:brightness(.2) saturate(.4)}29%{filter:brightness(1.12)}34%{filter:brightness(.7)}46%,100%{filter:brightness(1.04) saturate(1.08)}}
+.bill .sheen{position:absolute;inset:9px;pointer-events:none;mix-blend-mode:screen;background:linear-gradient(104deg,transparent 38%,rgba(255,238,222,.26) 49%,rgba(255,238,222,.05) 54%,transparent 62%) calc(130% - var(--p)*270% + var(--tx,0)*-30%) 0/260% 100% no-repeat}
+.bill .refl{position:absolute;left:9px;top:calc(100% + 5px);display:block;height:24vh;overflow:hidden;pointer-events:none;opacity:.5;filter:blur(2.5px) saturate(1.2)}
+.bill .refl img{transform:scaleY(-1);-webkit-mask-image:linear-gradient(to top,#000,transparent 34%);mask-image:linear-gradient(to top,#000,transparent 34%)}
+.bill>div>*{opacity:clamp(0,calc((var(--p) - var(--d,.14))*9),1);translate:0 calc((1 - clamp(0,calc((var(--p) - var(--d,.14))*9),1))*14px)}
+.bill>div>:nth-child(2){--d:.2}.bill>div>:nth-child(3){--d:.27}.bill>div>:nth-child(4){--d:.33}
+.bill .log{text-shadow:-14px 0 40px rgba(239,48,56,.35)}
+@media (max-width:820px){.bill .sheet img,.bill .refl img{height:40vh}.bill .refl{height:9vh}.bill .stand{transform:rotateY(calc(34deg - var(--e)*38deg + var(--tx,0)*7deg)) rotateX(calc(var(--ty,0)*-5deg))}}
+@media (prefers-reduced-motion:reduce){.bill{--e:1}.bill.on .sheet img{animation:none}.bill>div>*{opacity:1;translate:none}}
+/* Mirey, second idea: only the ember (?mirey=2) */
+.ember2{background:#000;overflow:hidden;--f:0;--ex:64.9%;--ey:83.7%}
+.ember2 .face{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--ex) var(--ey);opacity:calc(var(--f)*1.05);filter:brightness(calc(.55 + var(--f)*.75)) saturate(1.1);-webkit-mask-image:radial-gradient(circle at var(--ex) var(--ey),#000 0,rgba(0,0,0,.75) calc(var(--f)*26vmax),transparent calc(3vmax + var(--f)*82vmax));mask-image:radial-gradient(circle at var(--ex) var(--ey),#000 0,rgba(0,0,0,.75) calc(var(--f)*26vmax),transparent calc(3vmax + var(--f)*82vmax))}
+.ember2 .warm{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(circle at var(--ex) var(--ey),rgba(255,110,40,calc(.2 + var(--f)*.5)),rgba(255,60,20,calc(var(--f)*.16)) calc(6vmax + var(--f)*22vmax),transparent calc(10vmax + var(--f)*46vmax))}
+.ember2 .dot{position:absolute;left:var(--ex);top:var(--ey);width:9px;height:9px;margin:-4.5px;border-radius:50%;background:#ffd9a8;box-shadow:0 0 6px 2px #ff7a2e,0 0 22px 7px rgba(255,80,20,.75),0 0 70px 20px rgba(255,60,20,.3);scale:calc(.7 + var(--f)*1.5);animation:breathe 3.4s ease-in-out infinite}
+@keyframes breathe{0%,100%{opacity:.55}45%{opacity:1}}
+.ember2 .q{position:absolute;left:var(--pad);bottom:clamp(64px,13vh,140px);margin:0;max-width:min(520px,60vw);font-family:'Jost','Montserrat',sans-serif;font-style:italic;font-weight:300;font-size:clamp(18px,1.95vw,32px);line-height:1.25;color:var(--cream);opacity:clamp(0,calc((var(--f) - .5)*3.2),1)}
+.ember2 .q small{display:block;margin-top:14px;font:300 10px/1.4 'Montserrat',sans-serif;font-style:normal;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.ember2{--f:1!important}.ember2 .dot{animation:none}}
 .mirey .ember{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 42% 52% at 60% 64%,rgba(255,96,40,.55),rgba(255,60,30,.12) 55%,transparent 75%);mix-blend-mode:screen;opacity:0;transition:opacity .9s ease-out}
 .mirey .ember.hot{transition:opacity .12s linear}
 .mirey .sub{left:auto;right:var(--pad);text-align:right;border-left:0;border-right:1px solid var(--light);padding:1px 16px 1px 0;font-size:clamp(13px,1.1vw,17px);max-width:min(460px,70vw)}
@@ -280,8 +305,12 @@ body.gl .intro>p{color:var(--cream);opacity:calc(.9 - var(--p)*6);font-size:clam
     <button class="btn" data-watch>▶ Watch the film</button>
   </section>
   
-  <section class="shot bill" data-len="110" data-light="#EF3038">
-    <img src="media/addiction-poster.jpg" alt="Addiction Vol.1 poster — a woman draped over a wine glass. A short film by Alex Deliev and Sevgyul Choban">
+  <section class="shot bill" data-len="180" data-light="#EF3038">
+    <i class="spill" aria-hidden="true"></i>
+    <figure class="stand">
+      <span class="sheet"><img src="media/addiction-poster.jpg" alt="Addiction Vol.1 poster — a woman draped over a wine glass. A short film by Alex Deliev and Sevgyul Choban"><i class="sheen" aria-hidden="true"></i></span>
+      <span class="refl" aria-hidden="true"><img src="media/addiction-poster.jpg" alt=""></span>
+    </figure>
     <div>
       <p class="kicker caps">Logline</p>
       <p class="log">One night in a red room. A young woman reaches for everything that promises to quiet her head, and falls through all of it.</p>
@@ -300,6 +329,9 @@ body.gl .intro>p{color:var(--cream);opacity:calc(.9 - var(--p)*6);font-size:clam
   </section>
   
   <section class="shot mirey" data-len="430" data-light="#8A4DFF"><video class="m" data-scrub data-src="media/s-mirey.mp4" poster="media/s-mirey.jpg" muted playsinline preload="none" aria-label="Mirey, the whole film: a face in violet dark, a cigarette, and Oscar Wilde's line about the perfect pleasure"></video><div class="shade"></div><i class="ember" aria-hidden="true"></i><p class="sub"><span class="k" style="margin:0">The whole film · you set the pace</span><small>Words: Oscar Wilde, The Picture of Dorian Gray</small></p></section>
+
+  <section class="shot ember2" data-len="170" data-light="#8A4DFF"><img class="face" src="media/mirey-ember.jpg" alt="A face in violet dark, lit for a moment by a cigarette ember" loading="lazy"><i class="warm" aria-hidden="true"></i><i class="dot" aria-hidden="true"></i><p class="q">A cigarette is the perfect type of a perfect pleasure.<small>Oscar Wilde · The Picture of Dorian Gray</small></p></section>
+  <script>(function(){var two=/[?&]mirey=2/.test(location.search),x=document.querySelector(two?'.shot.mirey':'.shot.ember2');if(x)x.parentNode.removeChild(x);})();</script>
 
   <!-- DON'T PANIC -->
   <section class="shot card" data-gl="card" id="dont-panic" data-len="110" data-light="#1ABBBC">
@@ -384,6 +416,8 @@ body.gl .intro>p{color:var(--cream);opacity:calc(.9 - var(--p)*6);font-size:clam
   var root=document.documentElement,film=document.getElementById('film'),bar=document.getElementById('bar'),turn=document.getElementById('turn');
   var shots=[].slice.call(document.querySelectorAll('.shot')),starts=[],total=0,cur=-1;
   var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  [].forEach.call(document.querySelectorAll('.ember2'),function(s){s._e2=1;});
+  var billEl=document.querySelector('.bill');if(billEl&&matchMedia('(hover:hover)').matches)addEventListener('pointermove',function(e){if(!billEl.classList.contains('on'))return;billEl.style.setProperty('--tx',(e.clientX/innerWidth*2-1).toFixed(3));billEl.style.setProperty('--ty',(e.clientY/innerHeight*2-1).toFixed(3));},{passive:true});
   var emb=document.querySelector('.mirey .ember');function glow(){if(!emb)return;var on=MS.v>.02&&shots[cur]&&shots[cur].classList.contains('mirey');emb.classList.toggle('hot',on);emb.style.opacity=on?(.25+MS.v*.75).toFixed(2):0;}
   [].forEach.call(document.querySelectorAll('.wall'),function(s){s._wall=[].slice.call(s.querySelectorAll('.pt'));s._tr=s.querySelector('.track');});
   [].forEach.call(document.querySelectorAll('.minis'),function(s){s._minis=[].slice.call(s.querySelectorAll('.mini'));s._cap=s.querySelector('.mcap');s._minis.forEach(function(f,k3){f.addEventListener('click',function(){var si=shots.indexOf(s);scrollTo(0,(starts[si]+(+s.dataset.len)*(k3+.06)/s._minis.length)*vh());});});s._minis.forEach(function(f){var v=f.querySelector('video');f._v=v;v._want=0;v.addEventListener('seeked',function(){if(Math.abs(v.currentTime-v._want)>.03&&!v.seeking)v.currentTime=v._want;});});});
@@ -409,6 +443,7 @@ body.gl .intro>p{color:var(--cream);opacity:calc(.9 - var(--p)*6);font-size:clam
     for(var k=0;k<shots.length;k++){if(y<starts[k]+ +shots[k].dataset.len){i=k;break;}}
     var s=shots[i],p=Math.min(1,Math.max(0,(y-starts[i])/+s.dataset.len));
     s.style.setProperty('--p',p.toFixed(4));
+    if(s._e2){s.style.setProperty('--f',Math.pow(Math.sin(Math.PI*Math.min(1,Math.max(0,(p-.06)/.88))),1.6).toFixed(3));}
     var sv=s._sv;if(sv){var d=sv.duration;if(d&&isFinite(d)){var t=Math.min(d-.03,Math.max(0,p*d));sv._want=t;if(!sv.seeking&&Math.abs(sv.currentTime-t)>.012)sv.currentTime=t;}}
     if(s._minis){var mn=s._minis.length,seg=Math.min(mn-1,Math.floor(p*mn)),mq=Math.min(1,Math.max(0,p*mn-seg));
       if(seg!==s._seg||i!==cur){s._seg=seg;s._minis.forEach(function(f,k2){f.classList.toggle('lit',k2===seg);});s._c=s._minis[seg].dataset.c;var fc=s._minis[seg].querySelector('figcaption');s._cap.innerHTML='<b>'+fc.firstChild.textContent+'</b><small>'+fc.querySelector('small').textContent+' · '+(seg+1)+' / '+mn+'</small>';}
