@@ -199,12 +199,20 @@ function start() {
       // the light a lit letter throws behind itself
       const halo = new THREE.Mesh(new THREE.PlaneGeometry(span * K * 1.12, span * K * 1.12), new THREE.MeshBasicMaterial({ map: ctexL, color: PEACH, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthTest: false, depthWrite: false, side: THREE.DoubleSide }));
       halo.position.z = -.006; halo.renderOrder = 6;
+      // a dark plate the letter carries just behind itself: where the neon passes behind a letter, the letter blocks it
+      const pc = document.createElement('canvas'); pc.width = pc.height = CS; const g2 = pc.getContext('2d');
+      g2.shadowColor = '#fff'; g2.shadowBlur = CS * .028; g2.shadowOffsetX = 4000; g2.fillStyle = g2.strokeStyle = '#fff'; g2.lineJoin = 'round'; g2.lineWidth = h * .24;
+      g2.translate(CS / 2 - 4000, CS / 2); g2.scale(sc, sc); g2.translate(-cx, -cy); g2.beginPath();
+      shapes.forEach((s) => [s, ...s.holes].forEach((c) => { const pts = c.getPoints(14); pts.forEach((p, n) => (n ? g2.lineTo(p.x, p.y) : g2.moveTo(p.x, p.y))); g2.closePath(); }));
+      g2.fill('evenodd'); g2.stroke();
+      const plate = new THREE.Mesh(new THREE.PlaneGeometry(span * K, span * K), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(pc), color: '#050208', transparent: true, opacity: 0, depthTest: false, depthWrite: false, side: THREE.DoubleSide }));
+      plate.position.z = -.012; plate.renderOrder = 5;
       const card = new THREE.Mesh(new THREE.PlaneGeometry(span * K, span * K), new THREE.ShaderMaterial({ uniforms: uni2, side: THREE.DoubleSide, transparent: true, depthTest: false, depthWrite: false,
         vertexShader: lv, fragmentShader: lcommon + `uniform sampler2D uMap; varying vec2 vUv; void main(){ float a=texture2D(uMap,vUv).a; gl_FragColor=vec4(shade(normalize(vN),1.),a*uOp); }` }));
-      const grp = new THREE.Group(); grp.add(halo); grp.add(mesh); grp.add(tube); grp.add(card); grp.renderOrder = 7; mesh.renderOrder = 7; card.renderOrder = 7; scene.add(grp);
+      const grp = new THREE.Group(); grp.add(plate); grp.add(halo); grp.add(mesh); grp.add(tube); grp.add(card); grp.renderOrder = 7; mesh.renderOrder = 7; card.renderOrder = 7; scene.add(grp);
       const r = (k) => { const v = Math.sin((i + 1) * 12.9898 + k * 78.233) * 43758.5453; return v - Math.floor(v); };
-      const home = new THREE.Vector3((cx - ex) * K, -(cy - ey) * K, 0), side = home.x < 0 ? -1 : 1, fore = r(7) > .72;
-      LT.push({ grp, uni, uni2, card, halo, mesh, tube, home, hero: i === 2, dl: big ? i * .11 : .5 + (i - 4) * .05, xd: i === 2 ? 0 : .04 + r(8) * .26,
+      const home = new THREE.Vector3((cx - ex) * K, -(cy - ey) * K, .08), side = home.x < 0 ? -1 : 1, fore = r(7) > .72;
+      LT.push({ grp, uni, uni2, card, halo, plate, mesh, tube, home, hero: i === 2, dl: big ? i * .11 : .5 + (i - 4) * .05, xd: i === 2 ? 0 : .04 + r(8) * .26,
         from: new THREE.Vector3(side * (1.5 + r(1) * 2.3), (r(2) - .5) * 2.6, fore ? .5 + r(3) * .7 : -.5 - r(3) * 2.6),
         ax: new THREE.Vector3(r(4) - .5, r(5) - .5, (r(6) - .5) * .6).normalize(), ang: (2.2 + r(9) * 3.4) * (r(10) > .5 ? 1 : -1),
         vel: new THREE.Vector3((home.x * 1.4 + (r(11) - .5) * 1.6), (r(12) - .45) * 1.9, (r(13) > .45 ? 1 : -1) * (.7 + r(14) * 1.9)).multiplyScalar(big ? .8 : 1),
@@ -236,7 +244,8 @@ function start() {
           const hw2 = l.hero ? sm((xi - .3) / .25) : 0; if (hw2 > 0) df = df + (.22 - df) * hw2;
           const op = (dv < .08 ? 0 : 1) * cl01(a * 6) * (1 - sm((xi - (l.hero ? .9 : .72)) / (l.hero ? .1 : .28))) * cl01((dv - .08) / .35);
           const md = state.mat === 'tube' ? 3 : state.mat === 'glass' ? 2 : halo ? 1 : 0; l.uni.uMode.value = md; l.mesh.visible = md !== 3; l.tube.visible = md === 3;
-          sum += lit; l.uni.uFace.value = halo ? 0 : 1; l.halo.material.opacity = op * lit * (halo ? .8 : state.mat === 'tube' ? .22 : state.mat === 'glass' ? .2 : .08) * (1 - df * .6);
+          sum += lit; l.uni.uFace.value = halo ? 0 : 1;
+          l.plate.material.opacity = op * (1 - k) * (1 - sm(xi / .22)) * (1 - df) * .96; l.halo.material.opacity = op * lit * (halo ? .8 : state.mat === 'tube' ? .22 : state.mat === 'glass' ? .2 : .08) * (1 - df * .6);
           l.uni.uLit.value = lit; l.uni.uK1.value = k1; l.uni.uK2.value = Math.max(k2, hw2 * .42);
           l.uni.uOp.value = op * (1 - sm((df - .3) / .55)); l.uni2.uOp.value = op * sm(df / .75) * .45; l.card.scale.setScalar(1 + df * .45);
           l.grp.visible = op > .003 && state.kind === 'intro';
@@ -397,7 +406,7 @@ void main(){
       if (cz > .5) { camera.rotation.y = Math.atan2(ox, cz); camera.rotation.x = -Math.atan2(oy, cz); }
       light(F, depth, col, 1);
       const wl = letters(state.wa != null ? state.wa : still ? 1 : clamp((tt - .9) / 3.2), state.wx != null ? state.wx : clamp(p / .5), t, headMat.opacity, U.uGain.value * clamp(F));
-      if (wl) { U.uGain.value *= wl.cut; hazeMat.opacity = hazeMat.opacity * wl.cut + wl.lit * .05; }
+      if (wl) { U.uGain.value *= wl.cut * (1 - .2 * wl.lit); hazeMat.opacity = hazeMat.opacity * wl.cut + wl.lit * .05; }
       dustMat.opacity = clamp(p * 3) * .28 + (tt < 2.3 ? clamp(tt) * .16 : .16 * (1 - p)); bloom.strength = .38 + p * .22 + vel * .4 + (tt < 2.3 ? .12 : 0) + gone * p * .25 + flash * .45;
     } else if (k === 'card' || k === 'soft') {
       const a = p * len, z = state.last ? 999 : (1 - p) * len, sc = Math.min(1, len / 110);
