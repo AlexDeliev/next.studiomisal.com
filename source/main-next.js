@@ -40,7 +40,7 @@ function start() {
   const ctex = new THREE.DataTexture(cdat, CM, 1, THREE.RGBAFormat, THREE.FloatType);
   ctex.minFilter = ctex.magFilter = THREE.NearestFilter; ctex.needsUpdate = true;
   const UE = .032;                                         // where on the line the eye is
-  const U = { uDepth: { value: 0 }, uF: { value: 1.03 }, uColor: { value: new THREE.Color('#EF3038') }, uGain: { value: 0 }, uT: { value: 0 }, uPx: { value: 1 },
+  const U = { uPulse: { value: -1 }, uPulseA: { value: 0 }, uFlkW: { value: -1 }, uFlkA: { value: 0 }, uDepth: { value: 0 }, uF: { value: 1.03 }, uColor: { value: new THREE.Color('#EF3038') }, uGain: { value: 0 }, uT: { value: 0 }, uPx: { value: 1 },
     uIris: { value: 0 }, uEyeZ: { value: 0 }, uCurve: { value: ctex }, uSpark: { value: 1 } };
   const tubeMat = new THREE.ShaderMaterial({
     uniforms: U,
@@ -48,12 +48,14 @@ function start() {
       void main(){ vec3 p=position; vU=uv.x; float r=length(p.xy);
         p.z-=uDepth*pow(max(0.,1.02-r),1.35);
         gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.); }`,
-    fragmentShader: `uniform vec3 uColor; uniform float uGain,uF,uT; varying float vU;
+    fragmentShader: `uniform vec3 uColor; uniform float uGain,uF,uT,uPulse,uPulseA,uFlkW,uFlkA; varying float vU;
       void main(){ float w=abs(vU-${UE})/(1.-${UE}); if(w>uF||uGain<.004) discard;
         float d=uF-w, run=1.-smoothstep(1.,1.03,uF);
         float head=exp(-d*110.)*run, fresh=exp(-d*6.)*run;
         float flow=sin(w*150.-uT*1.4);
         vec3 c=mix(uColor,vec3(1.,.95,.9),.18+head*.7)*uGain*(1.+head*1.1+fresh*.22+flow*.035);
+        c*=1.+uPulseA*exp(-pow((w-uPulse)/.045,2.));                        // current running out along the line, now and then
+        c*=1.-uFlkA*smoothstep(.07,.0,abs(w-uFlkW));                     // a tired stretch of tube that stutters
         gl_FragColor=vec4(c,1.); }`
   });
   const spiral = new THREE.Mesh(new THREE.TubeGeometry(curve, 1500, SP.tube, 10, false), tubeMat);
@@ -363,7 +365,28 @@ void main(){
   addEventListener('resize', size); size();
 
   const mouse = { x: 0, y: 0 }, m = { x: 0, y: 0 };
-  addEventListener('pointermove', (e) => { mouse.x = e.clientX / innerWidth * 2 - 1; mouse.y = e.clientY / innerHeight * 2 - 1; });
+  let lastIn = 0, tilt = false;
+  addEventListener('pointermove', (e) => { if (e.pointerType === 'touch' && tilt) return; mouse.x = e.clientX / innerWidth * 2 - 1; mouse.y = e.clientY / innerHeight * 2 - 1; lastIn = performance.now(); });
+  // on a phone the sign answers to the hand: tilt is the mouse
+  let base = null;
+  const onTilt = (e) => {
+    if (e.gamma == null || e.beta == null) return;
+    const ang = (screen.orientation && screen.orientation.angle) || window.orientation || 0;
+    let x = e.gamma, y = e.beta;
+    if (ang === 90) { x = e.beta; y = -e.gamma; } else if (ang === -90 || ang === 270) { x = -e.beta; y = e.gamma; }
+    if (!base) base = { x, y };
+    base.x += (x - base.x) * .004; base.y += (y - base.y) * .004;          // slowly re-centre on however the phone is held
+    const nx = Math.max(-1, Math.min(1, (x - base.x) / 16)), ny = Math.max(-1, Math.min(1, (y - base.y) / 16));
+    if (Math.abs(nx - mouse.x) + Math.abs(ny - mouse.y) > .02) lastIn = performance.now();
+    mouse.x = nx; mouse.y = ny; tilt = true;
+  };
+  if (!still && window.DeviceOrientationEvent) {
+    if (typeof DeviceOrientationEvent.requestPermission === 'function') {        // iOS asks once, on the first touch
+      const ask = () => { DeviceOrientationEvent.requestPermission().then((s) => { if (s === 'granted') addEventListener('deviceorientation', onTilt); }).catch(() => {}); removeEventListener('touchend', ask); };
+      addEventListener('touchend', ask);
+    } else addEventListener('deviceorientation', onTilt);
+  }
+  let nextPulse = 3.2, nextFlk = 9, flkW = .5;
   const ease = (t) => t * t * (3 - 2 * t), clamp = (t) => Math.min(1, Math.max(0, t));
   const col = new THREE.Color(), t0 = performance.now();
   let lastKind = '', vsm = 0;
@@ -374,7 +397,17 @@ void main(){
     const k = state.kind;
     if (k === 'off' || document.hidden) { lastKind = k; return; }
     const t = state.t != null ? state.t : (now - t0) / 1000, p = still ? Math.min(state.p, .0) : state.p;
-    m.x += (mouse.x - m.x) * .05; m.y += (mouse.y - m.y) * .05;
+    if ((state.v || 0) > .01) lastIn = now;
+    // nobody is touching it: the camera breathes a little on its own, the current runs, a tube stutters
+    const idle = still ? 0 : clamp(((now - lastIn) / 1000 - 1.8) / 2.5) * (tilt ? .45 : 1);
+    m.x += (mouse.x + (Math.sin(t * .13) * .42 + Math.sin(t * .31 + 2) * .12) * idle - m.x) * .05;
+    m.y += (mouse.y + (Math.sin(t * .17 + 1) * .3 + Math.sin(t * .27) * .08) * idle - m.y) * .05;
+    if (!still) {
+      if (t > nextPulse + 2.4) nextPulse = t + 5.5 + Math.random() * 3;
+      const pa = (t - nextPulse) / 2.2; U.uPulse.value = Math.pow(clamp(pa), .8) * 1.08; U.uPulseA.value = pa > 0 && pa < 1.1 ? .5 * Math.sin(Math.min(1, pa) * Math.PI) + .12 : 0;
+      if (t > nextFlk + .5) { nextFlk = t + 8 + Math.random() * 7; flkW = .25 + Math.random() * .7; }
+      const fx = t - nextFlk; U.uFlkW.value = flkW; U.uFlkA.value = fx < 0 ? 0 : fx < .06 ? .7 : fx < .11 ? .1 : fx < .2 ? .85 : fx < .27 ? .3 : fx < .5 ? .6 * (1 - (fx - .27) / .23) : 0;
+    }
     col.set(state.color);
     { const tvv = clamp(state.v || 0); vsm += (tvv - vsm) * (tvv > vsm ? .3 : .05); } const vel = vsm;
     const isSmoke = k === 'smoke';
