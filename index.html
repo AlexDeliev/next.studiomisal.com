@@ -199,6 +199,10 @@ canvas.hal{width:100%;height:100%;transform:none}
 body.gl .intro>p{color:var(--cream);opacity:calc(.9 - var(--p)*6);font-size:clamp(17px,1.7vw,24px)}
 .people{margin-top:26px}
 /* the wall: a dark room, the camera passes the paintings, one picture light at a time */
+.mirey .ember{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 42% 52% at 60% 64%,rgba(255,96,40,.55),rgba(255,60,30,.12) 55%,transparent 75%);mix-blend-mode:screen;opacity:0;transition:opacity .9s ease-out}
+.mirey .ember.hot{transition:opacity .12s linear}
+.mirey .sub{left:auto;right:var(--pad);text-align:right;border-left:0;border-right:1px solid var(--light);padding:1px 16px 1px 0;font-size:clamp(13px,1.1vw,17px);max-width:min(460px,70vw)}
+@media (prefers-reduced-motion:reduce){.mirey .ember{display:none}}
 .wall{background:radial-gradient(ellipse 60% 70% at 50% 45%,#140b0b,#050304 75%)}
 .wall .track{position:absolute;left:0;top:47%;display:flex;align-items:center;gap:12vw;padding:0 50vw;transform:translate3d(var(--wx,0px),-50%,0);will-change:transform}
 .wall .pt{position:relative;margin:0;flex:none;filter:brightness(.13) saturate(.35)}
@@ -295,7 +299,7 @@ body.gl .intro>p{color:var(--cream);opacity:calc(.9 - var(--p)*6);font-size:clam
     <p class="meta caps">3D animated miniature · 23 sec · 2026</p>
   </section>
   
-  <section class="shot" data-len="250" data-light="#8A4DFF"><video class="m" data-scrub data-src="media/s-mirey.mp4" poster="media/s-mirey.jpg" muted playsinline preload="none" aria-label="The face lit by a cigarette ember"></video><div class="shade"></div><p class="sub" style="border:0;padding-left:0"><span class="k" style="margin:0">Oscar Wilde · The Picture of Dorian Gray</span></p></section>
+  <section class="shot mirey" data-len="430" data-light="#8A4DFF"><video class="m" data-scrub data-src="media/s-mirey.mp4" poster="media/s-mirey.jpg" muted playsinline preload="none" aria-label="Mirey, the whole film: a face in violet dark, a cigarette, and Oscar Wilde's line about the perfect pleasure"></video><div class="shade"></div><i class="ember" aria-hidden="true"></i><p class="sub"><span class="k" style="margin:0">The whole film · you set the pace</span><small>Words: Oscar Wilde, The Picture of Dorian Gray</small></p></section>
 
   <!-- DON'T PANIC -->
   <section class="shot card" data-gl="card" id="dont-panic" data-len="110" data-light="#1ABBBC">
@@ -380,6 +384,7 @@ body.gl .intro>p{color:var(--cream);opacity:calc(.9 - var(--p)*6);font-size:clam
   var root=document.documentElement,film=document.getElementById('film'),bar=document.getElementById('bar'),turn=document.getElementById('turn');
   var shots=[].slice.call(document.querySelectorAll('.shot')),starts=[],total=0,cur=-1;
   var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var emb=document.querySelector('.mirey .ember');function glow(){if(!emb)return;var on=MS.v>.02&&shots[cur]&&shots[cur].classList.contains('mirey');emb.classList.toggle('hot',on);emb.style.opacity=on?(.25+MS.v*.75).toFixed(2):0;}
   [].forEach.call(document.querySelectorAll('.wall'),function(s){s._wall=[].slice.call(s.querySelectorAll('.pt'));s._tr=s.querySelector('.track');});
   [].forEach.call(document.querySelectorAll('.minis'),function(s){s._minis=[].slice.call(s.querySelectorAll('.mini'));s._cap=s.querySelector('.mcap');s._minis.forEach(function(f,k3){f.addEventListener('click',function(){var si=shots.indexOf(s);scrollTo(0,(starts[si]+(+s.dataset.len)*(k3+.06)/s._minis.length)*vh());});});s._minis.forEach(function(f){var v=f.querySelector('video');f._v=v;v._want=0;v.addEventListener('seeked',function(){if(Math.abs(v.currentTime-v._want)>.03&&!v.seeking)v.currentTime=v._want;});});});
   var isFile=location.protocol==='file:';
@@ -437,7 +442,7 @@ body.gl .intro>p{color:var(--cream);opacity:calc(.9 - var(--p)*6);font-size:clam
     if(!still)turn.style.transform='rotate('+(y*1.6)+'deg)';
   }
   var tick=false,ly=scrollY,vt=0;
-  addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(function(){MS.v=Math.min(1,Math.abs(scrollY-ly)/innerHeight*16);ly=scrollY;clearTimeout(vt);vt=setTimeout(function(){MS.v=0;},90);frame();tick=false;});}},{passive:true});
+  addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(function(){MS.v=Math.min(1,Math.abs(scrollY-ly)/innerHeight*16);ly=scrollY;clearTimeout(vt);vt=setTimeout(function(){MS.v=0;glow();},90);frame();glow();tick=false;});}},{passive:true});
   addEventListener('resize',frame);frame();
   document.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();var i=shots.indexOf(document.getElementById(b.dataset.go)),q=shots[i],g=q.dataset.gl,ln=+q.dataset.len;
     /* land where the sign is already written and the words are up, not at the cut */
