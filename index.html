@@ -70,16 +70,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .flood{position:absolute;inset:0;background:#000;opacity:calc((var(--p) - .82)*6);pointer-events:none}
 body.gl .flood{display:none}
 @keyframes ignite{0%{opacity:0}8%{opacity:.85}10%{opacity:.1}18%{opacity:.9}20%{opacity:.25}26%{opacity:1}30%{opacity:.5}34%,100%{opacity:1}}
-@keyframes breathe{50%{transform:translateY(6px)}}
 
 /* special shots */
 .hang{display:flex;align-items:center;justify-content:center;gap:clamp(8px,2vw,32px);padding:0 var(--pad);background:radial-gradient(ellipse 80% 50% at 50% 30%,rgba(255,220,170,.10),transparent 70%),#0b0607}
 .hang img{max-height:52vh;max-width:21vw;height:auto;width:auto;box-shadow:0 30px 60px rgba(0,0,0,.7);transform:translateY(calc((var(--p) - .5)*var(--d)*1px))}
-.bill{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4vh 6vw;padding:90px var(--pad) 60px;background:radial-gradient(ellipse 50% 70% at 30% 50%,rgba(239,48,56,.22),transparent 70%),var(--night)}
-.bill img{height:min(74vh,60vw);width:auto;box-shadow:0 0 80px rgba(239,48,56,.35)}
-.bill div{display:flex;flex-direction:column;align-items:flex-start;gap:18px;max-width:420px;text-align:left}
-.bill p{margin:0}
-.bill .names{font-family:'Montserrat',sans-serif;font-weight:300;font-size:clamp(22px,2.4vw,34px);line-height:1.25;color:var(--cream)}
 .wip>.spiral{opacity:.9;width:min(46vmin,360px);height:min(46vmin,360px);margin:0;left:calc(50% - min(23vmin,180px));top:calc(42% - min(23vmin,180px));transform:rotate(calc(var(--p)*-400deg));filter:drop-shadow(0 0 30px var(--light))}
 .people{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 56px;margin-top:8px}
 .people p{margin:0;display:flex;flex-direction:column;gap:4px}
@@ -136,8 +130,6 @@ dialog button{position:absolute;top:14px;right:var(--pad);min-height:44px;paddin
   .top nav button{min-width:44px;justify-content:center}
   .hang{flex-wrap:wrap;align-content:center}
   .hang img{max-width:40vw;max-height:30vh}
-  .bill img{height:42vh}
-  .bill div{align-items:center;text-align:center}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important}
@@ -199,35 +191,38 @@ canvas.hal{width:100%;height:100%;transform:none}
 body.gl .intro>p{color:var(--cream);opacity:calc(.9 - var(--p)*6);font-size:clamp(17px,1.7vw,24px)}
 .people{margin-top:26px}
 /* the wall: a dark room, the camera passes the paintings, one picture light at a time */
-/* poster: a backlit one-sheet standing in the dark room */
-.bill{perspective:1500px;overflow:hidden;background:#050304;--e:clamp(0,calc(var(--p)*2.4),1)}
-.bill .spill{position:absolute;inset:-12%;background:url(media/addiction-poster.jpg) 30% 50%/70% auto no-repeat;filter:blur(110px) saturate(1.7);opacity:calc(.07 + var(--e)*.24);pointer-events:none;-webkit-mask-image:radial-gradient(ellipse 60% 75% at 34% 50%,#000,transparent 78%);mask-image:radial-gradient(ellipse 60% 75% at 34% 50%,#000,transparent 78%)}
-.bill .stand{position:relative;margin:0;flex:none;transform-style:preserve-3d;transform:translateX(calc((1 - var(--e))*-9vw)) rotateY(calc(50deg - var(--e)*56deg + var(--tx,0)*7deg)) rotateX(calc(var(--ty,0)*-5deg));transform-origin:50% 60%;will-change:transform}
-.bill .sheet{position:relative;display:block;padding:9px;background:linear-gradient(160deg,#1c1213,#070405);border-radius:2px;box-shadow:0 0 0 1px rgba(255,220,190,.07),0 0 70px rgba(239,48,56,.45),0 0 190px rgba(239,48,56,.28),-30px 40px 80px rgba(0,0,0,.8)}
-.bill .sheet img,.bill .refl img{display:block;height:min(66vh,56vw);width:auto;box-shadow:none}
-.bill.on .sheet img{animation:lightbox 1.15s linear both}
-@keyframes lightbox{0%{filter:brightness(.06) saturate(.3)}9%{filter:brightness(1.25)}13%{filter:brightness(.18) saturate(.4)}24%{filter:brightness(.2) saturate(.4)}29%{filter:brightness(1.12)}34%{filter:brightness(.7)}46%,100%{filter:brightness(1.04) saturate(1.08)}}
-.bill .sheen{position:absolute;inset:9px;pointer-events:none;mix-blend-mode:screen;background:linear-gradient(104deg,transparent 38%,rgba(255,238,222,.26) 49%,rgba(255,238,222,.05) 54%,transparent 62%) calc(130% - var(--p)*270% + var(--tx,0)*-30%) 0/260% 100% no-repeat}
-.bill .refl{position:absolute;left:9px;top:calc(100% + 5px);display:block;height:24vh;overflow:hidden;pointer-events:none;opacity:.5;filter:blur(2.5px) saturate(1.2)}
-.bill .refl img{transform:scaleY(-1);-webkit-mask-image:linear-gradient(to top,#000,transparent 34%);mask-image:linear-gradient(to top,#000,transparent 34%)}
-.bill>div>*{opacity:clamp(0,calc((var(--p) - var(--d,.14))*9),1);translate:0 calc((1 - clamp(0,calc((var(--p) - var(--d,.14))*9),1))*14px)}
-.bill>div>:nth-child(2){--d:.2}.bill>div>:nth-child(3){--d:.27}.bill>div>:nth-child(4){--d:.33}
-.bill .log{text-shadow:-14px 0 40px rgba(239,48,56,.35)}
-@media (max-width:820px){.bill .sheet img,.bill .refl img{height:40vh}.bill .refl{height:9vh}.bill .stand{transform:rotateY(calc(34deg - var(--e)*38deg + var(--tx,0)*7deg)) rotateX(calc(var(--ty,0)*-5deg))}}
-@media (prefers-reduced-motion:reduce){.bill{--e:1}.bill.on .sheet img{animation:none}.bill>div>*{opacity:1;translate:none}}
-/* Mirey, second idea: only the ember (?mirey=2) */
-.ember2{background:#000;overflow:hidden;--f:0;--ex:64.9%;--ey:83.7%}
-.ember2 .face{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--ex) var(--ey);opacity:calc(var(--f)*1.05);filter:brightness(calc(.55 + var(--f)*.75)) saturate(1.1);-webkit-mask-image:radial-gradient(circle at var(--ex) var(--ey),#000 0,rgba(0,0,0,.75) calc(var(--f)*26vmax),transparent calc(3vmax + var(--f)*82vmax));mask-image:radial-gradient(circle at var(--ex) var(--ey),#000 0,rgba(0,0,0,.75) calc(var(--f)*26vmax),transparent calc(3vmax + var(--f)*82vmax))}
-.ember2 .warm{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(circle at var(--ex) var(--ey),rgba(255,110,40,calc(.2 + var(--f)*.5)),rgba(255,60,20,calc(var(--f)*.16)) calc(6vmax + var(--f)*22vmax),transparent calc(10vmax + var(--f)*46vmax))}
-.ember2 .dot{position:absolute;left:var(--ex);top:var(--ey);width:9px;height:9px;margin:-4.5px;border-radius:50%;background:#ffd9a8;box-shadow:0 0 6px 2px #ff7a2e,0 0 22px 7px rgba(255,80,20,.75),0 0 70px 20px rgba(255,60,20,.3);scale:calc(.7 + var(--f)*1.5);animation:breathe 3.4s ease-in-out infinite}
-@keyframes breathe{0%,100%{opacity:.55}45%{opacity:1}}
-.ember2 .q{position:absolute;left:var(--pad);bottom:clamp(64px,13vh,140px);margin:0;max-width:min(520px,60vw);font-family:'Jost','Montserrat',sans-serif;font-style:italic;font-weight:300;font-size:clamp(18px,1.95vw,32px);line-height:1.25;color:var(--cream);opacity:clamp(0,calc((var(--f) - .5)*3.2),1)}
-.ember2 .q small{display:block;margin-top:14px;font:300 10px/1.4 'Montserrat',sans-serif;font-style:normal;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
-@media (prefers-reduced-motion:reduce){.ember2{--f:1!important}.ember2 .dot{animation:none}}
-.mirey .ember{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 42% 52% at 60% 64%,rgba(255,96,40,.55),rgba(255,60,30,.12) 55%,transparent 75%);mix-blend-mode:screen;opacity:0;transition:opacity .9s ease-out}
-.mirey .ember.hot{transition:opacity .12s linear}
+/* poster: the page becomes the one-sheet. Wine rises, the art surfaces, the lettering is the poster's own */
+.bill{background:#050304;overflow:hidden;--S:min(100vh,100vw);--cx:50%;--cy:calc(51.5vh + var(--S)*.018);--a:clamp(0,calc((var(--p) - .2)*5),1);--t:clamp(0,calc((var(--p) - .3)*4.6),1);--v:clamp(0,calc((var(--p) - .47)*9),1);--c:clamp(0,calc((var(--p) - .5)*7),1)}
+@media (min-aspect-ratio:5/4){.bill{--cx:41%}}
+.bill .field{position:absolute;inset:0;clip-path:inset(100% 0 0 0);background:radial-gradient(ellipse 78% 88% at var(--cx) var(--cy),transparent 46%,rgba(14,3,6,.6) 100%),radial-gradient(circle calc(var(--S)*.5) at var(--cx) var(--cy),rgb(206,95,62) 0%,rgb(202,92,62) 9%,rgb(194,86,62) 17%,rgb(184,81,62) 25%,rgb(175,78,60) 33%,rgb(166,75,59) 41%,rgb(157,70,58) 49%,rgb(148,64,58) 57%,rgb(139,59,57) 65%,rgb(130,55,55) 73%,rgb(120,51,52) 81%,rgb(110,47,48) 89%,rgb(102,45,48) 96%,rgb(100,44,49) 100%)}
+.bill .lip{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.bill .lip polyline{fill:none;stroke:rgba(255,200,165,.6);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.bill .one{position:absolute;left:var(--cx);top:var(--cy);width:var(--S);height:var(--S);translate:-50% -50%;margin:0;pointer-events:none}
+.bill .one img{position:absolute;display:block;max-width:none;height:auto;will-change:transform,opacity}
+.bill .art{left:38.04%;top:21.78%;width:32.52%;opacity:var(--a);filter:blur(calc((1 - var(--a))*16px));transform:translate3d(calc(var(--tx,0)*-5px),calc((1 - var(--a))*5% + var(--ty,0)*-4px),0)}
+.bill .um{left:53.75%;top:44.1%;width:16.81%;opacity:var(--a);filter:blur(calc((1 - var(--a))*16px));transform-origin:47.5% 5.7%;transform:translate3d(calc(var(--tx,0)*-5px),calc((1 - var(--a))*18.5% + var(--ty,0)*-4px),0) rotate(var(--sw,0deg))}
+.bill .ttl{left:17.64%;top:11.03%;width:64.77%;transform:translate3d(calc(var(--tx,0)*9px),calc(var(--ty,0)*5px),0);-webkit-mask-image:linear-gradient(100deg,#000 calc(var(--t)*135% - 35%),transparent calc(var(--t)*135%));mask-image:linear-gradient(100deg,#000 calc(var(--t)*135% - 35%),transparent calc(var(--t)*135%))}
+.bill .vol{left:71.11%;top:6.89%;width:12.68%;opacity:var(--v);transform-origin:0 100%;transform:translate3d(calc(var(--tx,0)*12px),calc(var(--ty,0)*7px),0) rotate(calc((1 - var(--v))*-9deg)) scale(calc(.82 + var(--v)*.18))}
+.bill .crd{left:20.4%;top:80.62%;width:59.26%;opacity:var(--c);transform:translate3d(calc(var(--tx,0)*6px),calc((1 - var(--c))*14px),0)}
+.bill .txt{position:absolute;left:calc(var(--cx) + var(--S)*.25);top:var(--cy);translate:0 -50%;width:min(440px,calc(100% - var(--cx) - var(--S)*.25 - var(--pad)));display:flex;flex-direction:column;align-items:flex-start;gap:18px;text-align:left}
+.bill .txt p{margin:0}
+.bill .txt>*{opacity:clamp(0,calc((var(--p) - var(--d,.54))*9),1);transform:translateY(calc((1 - clamp(0,calc((var(--p) - var(--d,.54))*9),1))*14px))}
+.bill .txt>:nth-child(2){--d:.58}.bill .txt>:nth-child(3){--d:.63}.bill .txt>:nth-child(4){--d:.67}
+.bill .kicker{color:rgba(255,241,222,.78)}
+.bill .log{font-family:'Jost','Montserrat',sans-serif;font-style:italic;font-weight:300;font-size:clamp(19px,1.9vw,28px);line-height:1.3;color:var(--cream);text-shadow:0 1px 24px rgba(60,10,14,.6)}
+.bill .fine{color:rgba(255,241,222,.7)}
+.bill .btn{border-color:rgba(255,241,222,.75);color:var(--cream);background:rgba(30,6,10,.28)}
+@media (max-aspect-ratio:5/4){.bill{--S:min(140vw,78vh);--cy:calc(11vh + var(--S)*.39)}.bill .txt{left:var(--pad);right:var(--pad);width:auto;top:calc(var(--cy) + var(--S)*.425);translate:none;align-items:center;text-align:center;gap:12px}.bill .log{font-size:clamp(16px,4.3vw,22px)}}
+@media (prefers-reduced-motion:reduce){.bill{--a:1;--t:1;--v:1;--c:1}.bill .field{clip-path:none}.bill .txt>*{opacity:1;transform:none}.bill .lip{display:none}}
+/* Mirey: the whole film, seen only by the light of the ember. Scrolling is the drag */
+.mirey{--mx:65%;--my:82%}
+.mirey .dark{position:absolute;inset:0;background:#000;pointer-events:none}
+.mirey .warm{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:0;background:radial-gradient(circle at var(--mx) var(--my),rgba(255,112,40,.55),rgba(255,60,20,.15) 14vmax,transparent 38vmax)}
+.mirey .dot{position:absolute;left:var(--mx);top:var(--my);width:9px;height:9px;margin:-4.5px;border-radius:50%;background:#ffd9a8;box-shadow:0 0 6px 2px #ff7a2e,0 0 22px 7px rgba(255,80,20,.75),0 0 70px 20px rgba(255,60,20,.3);animation:breathe 3.4s ease-in-out infinite}
+.mirey .dot::after{content:"";position:absolute;inset:-40px;border-radius:50%}
+@keyframes breathe{0%,100%{filter:brightness(.6)}45%{filter:brightness(1.15)}}
 .mirey .sub{left:auto;right:var(--pad);text-align:right;border-left:0;border-right:1px solid var(--light);padding:1px 16px 1px 0;font-size:clamp(13px,1.1vw,17px);max-width:min(460px,70vw)}
-@media (prefers-reduced-motion:reduce){.mirey .ember{display:none}}
+@media (prefers-reduced-motion:reduce){.mirey .dark,.mirey .dot,.mirey .warm{display:none}}
 .wall{background:radial-gradient(ellipse 60% 70% at 50% 45%,#140b0b,#050304 75%)}
 .wall .track{position:absolute;left:0;top:47%;display:flex;align-items:center;gap:12vw;padding:0 50vw;transform:translate3d(var(--wx,0px),-50%,0);will-change:transform}
 .wall .pt{position:relative;margin:0;flex:none;filter:brightness(.13) saturate(.35)}
@@ -236,7 +231,6 @@ body.gl .intro>p{color:var(--cream);opacity:calc(.9 - var(--p)*6);font-size:clam
 .wall .pt::before{content:"";position:absolute;left:50%;top:-26px;width:min(34%,160px);height:5px;translate:-50% 0;border-radius:3px;background:#2a2320}
 .wall .pt.lit::before{background:var(--peach);box-shadow:0 0 14px var(--peach),0 0 40px rgba(255,200,140,.6)}
 .wall .pt.lit::after{content:"";position:absolute;inset:-40% -25% 10%;pointer-events:none;background:radial-gradient(ellipse 48% 30% at 50% 30%,rgba(255,214,160,.2),transparent 72%);mix-blend-mode:screen}
-.bill .log{font-family:'Jost','Montserrat',sans-serif;font-style:italic;font-weight:300;font-size:clamp(19px,1.9vw,28px);line-height:1.3;color:var(--cream);max-width:24em}
 </style></head>
 <body>
 <a class="skip" href="#end">Skip to contact</a>
@@ -292,10 +286,7 @@ body.gl .intro>p{color:var(--cream);opacity:calc(.9 - var(--p)*6);font-size:clam
   </section>
   <section class="shot" data-len="210" data-light="#EF3038" data-t0="0" data-t1="24.5"><video class="m" data-scrub data-src="media/s-grass.mp4" poster="media/s-grass.jpg" muted playsinline preload="none" aria-label="She lies in bright green grass as the camera rises away"></video><div class="shade"></div><p class="sub"><span class="k">A visual poem</span>The invisible battles we wage with ourselves.</p></section>
   <section class="shot" data-len="250" data-light="#EF3038" data-t0="68" data-t1="89"><video class="m" data-scrub data-src="media/s-phone.mp4" poster="media/s-phone.jpg" muted playsinline preload="none" aria-label="A phone throws a blue beam into the red room"></video><div class="shade"></div><p class="sub"><span class="k">Act one</span>Gloomy Sunday</p></section>
-  <section class="shot wall" data-len="300" data-light="#FFDCAA">
-    <div class="track"><figure class="pt"><img src="media/painting-1.jpg" alt="Painting: a woman in a red dress, lying down" decoding="async"></figure><figure class="pt"><img src="media/painting-2.jpg" alt="Painting: a woman seen from behind, hair down her back" decoding="async"></figure><figure class="pt"><img src="media/painting-3.jpg" alt="Painting: a blue-haired face on violet" decoding="async"></figure><figure class="pt"><img src="media/painting-4.jpg" alt="Painting: a soldier in green, PEW" decoding="async"></figure><figure class="pt"><img src="media/painting-5.jpg" alt="Painting: clouds and sky" decoding="async"></figure><figure class="pt"><img src="media/painting-6.jpg" alt="Painting: a family under a tree, love you" decoding="async"></figure><figure class="pt"><img src="media/painting-7.jpg" alt="Painting: two friends on blue" decoding="async"></figure></div>
-    <p class="sub"><span class="k">On her walls</span>Painted by hand, for the film.</p>
-  </section>
+  <section class="shot" data-len="330" data-light="#FFDCAA"><video class="m" data-scrub data-src="media/s-wall.mp4" poster="media/s-wall.jpg" muted playsinline preload="none" aria-label="The camera flies through the red room past the paintings on her walls and settles on a framed picture of two girls on the bookshelf"></video><div class="shade"></div><p class="sub"><span class="k">On her walls</span>Painted by hand, for the film.</p></section>
   <section class="shot" data-len="340" data-light="#EF3038" data-t0="225" data-t1="250"><video class="m" data-scrub data-src="media/s-wine.mp4" poster="media/s-wine.jpg" muted playsinline preload="none" aria-label="The camera dives into a glass of red wine until the wine becomes a sky full of stars"></video><div class="shade"></div><p class="sub"><span class="k">Act two · Daydream</span>Where everything was formed</p></section>
   <section class="shot" data-len="200" data-light="#EF3038" data-t0="265" data-t1="273"><video class="m" data-scrub data-src="media/s-pill.mp4" poster="media/s-pill.jpg" muted playsinline preload="none" aria-label="A hand reaches for a glowing capsule"></video><div class="shade"></div><p class="sub">You don’t die when you hit the ground.</p></section>
 
@@ -305,13 +296,14 @@ body.gl .intro>p{color:var(--cream);opacity:calc(.9 - var(--p)*6);font-size:clam
     <button class="btn" data-watch>▶ Watch the film</button>
   </section>
   
-  <section class="shot bill" data-len="180" data-light="#EF3038">
-    <i class="spill" aria-hidden="true"></i>
-    <figure class="stand">
-      <span class="sheet"><img src="media/addiction-poster.jpg" alt="Addiction Vol.1 poster — a woman draped over a wine glass. A short film by Alex Deliev and Sevgyul Choban"><i class="sheen" aria-hidden="true"></i></span>
-      <span class="refl" aria-hidden="true"><img src="media/addiction-poster.jpg" alt=""></span>
+  <section class="shot bill" data-len="260" data-light="#EF3038">
+    <i class="field" aria-hidden="true"></i>
+    <svg class="lip" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points=""/></svg>
+    <figure class="one" role="img" aria-label="Addiction Vol.1 poster — a woman draped over the rim of a wine glass, an upturned umbrella hanging from her hand. A short film by Alex Deliev and Sevgyul Choban">
+      <img class="art" src="media/poster-art.webp" alt="" loading="lazy"><img class="um" src="media/poster-umbrella.webp" alt="" loading="lazy">
+      <img class="ttl" src="media/poster-title.webp" alt="" loading="lazy"><img class="vol" src="media/poster-vol.webp" alt="" loading="lazy"><img class="crd" src="media/poster-credits.webp" alt="" loading="lazy">
     </figure>
-    <div>
+    <div class="txt">
       <p class="kicker caps">Logline</p>
       <p class="log">One night in a red room. A young woman reaches for everything that promises to quiet her head, and falls through all of it.</p>
       <p class="fine">Dedicated to those who are still falling.</p>
@@ -328,10 +320,7 @@ body.gl .intro>p{color:var(--cream);opacity:calc(.9 - var(--p)*6);font-size:clam
     <p class="meta caps">3D animated miniature · 23 sec · 2026</p>
   </section>
   
-  <section class="shot mirey" data-len="430" data-light="#8A4DFF"><video class="m" data-scrub data-src="media/s-mirey.mp4" poster="media/s-mirey.jpg" muted playsinline preload="none" aria-label="Mirey, the whole film: a face in violet dark, a cigarette, and Oscar Wilde's line about the perfect pleasure"></video><div class="shade"></div><i class="ember" aria-hidden="true"></i><p class="sub"><span class="k" style="margin:0">The whole film · you set the pace</span><small>Words: Oscar Wilde, The Picture of Dorian Gray</small></p></section>
-
-  <section class="shot ember2" data-len="170" data-light="#8A4DFF"><img class="face" src="media/mirey-ember.jpg" alt="A face in violet dark, lit for a moment by a cigarette ember" loading="lazy"><i class="warm" aria-hidden="true"></i><i class="dot" aria-hidden="true"></i><p class="q">A cigarette is the perfect type of a perfect pleasure.<small>Oscar Wilde · The Picture of Dorian Gray</small></p></section>
-  <script>(function(){var two=/[?&]mirey=2/.test(location.search),x=document.querySelector(two?'.shot.mirey':'.shot.ember2');if(x)x.parentNode.removeChild(x);})();</script>
+  <section class="shot mirey" data-len="460" data-light="#8A4DFF"><video class="m" data-scrub data-src="media/s-mirey.mp4" poster="media/s-mirey.jpg" muted playsinline preload="none" aria-label="Mirey, the whole film: a face in violet dark, a cigarette, and Oscar Wilde's line about the perfect pleasure"></video><div class="shade"></div><i class="dark" aria-hidden="true"></i><i class="warm" aria-hidden="true"></i><i class="dot" aria-hidden="true"></i><p class="sub"><span class="k" style="margin:0">The whole film · it burns while you scroll</span><small>Words: Oscar Wilde, The Picture of Dorian Gray</small></p></section>
 
   <!-- DON'T PANIC -->
   <section class="shot card" data-gl="card" id="dont-panic" data-len="110" data-light="#1ABBBC">
@@ -416,9 +405,39 @@ body.gl .intro>p{color:var(--cream);opacity:calc(.9 - var(--p)*6);font-size:clam
   var root=document.documentElement,film=document.getElementById('film'),bar=document.getElementById('bar'),turn=document.getElementById('turn');
   var shots=[].slice.call(document.querySelectorAll('.shot')),starts=[],total=0,cur=-1;
   var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  [].forEach.call(document.querySelectorAll('.ember2'),function(s){s._e2=1;});
   var billEl=document.querySelector('.bill');if(billEl&&matchMedia('(hover:hover)').matches)addEventListener('pointermove',function(e){if(!billEl.classList.contains('on'))return;billEl.style.setProperty('--tx',(e.clientX/innerWidth*2-1).toFixed(3));billEl.style.setProperty('--ty',(e.clientY/innerHeight*2-1).toFixed(3));},{passive:true});
-  var emb=document.querySelector('.mirey .ember');function glow(){if(!emb)return;var on=MS.v>.02&&shots[cur]&&shots[cur].classList.contains('mirey');emb.classList.toggle('hot',on);emb.style.opacity=on?(.25+MS.v*.75).toFixed(2):0;}
+  /* live loop: runs only while the poster or Mirey is on screen */
+  var bF=billEl&&billEl.querySelector('.field'),bL=billEl&&billEl.querySelector('.lip'),bP=bL&&bL.querySelector('polyline'),bU=billEl&&billEl.querySelector('.um');
+  var mir=document.querySelector('.shot.mirey'),mD=mir&&mir.querySelector('.dark'),mW=mir&&mir.querySelector('.warm'),mO=mir&&mir.querySelector('.dot'),ET=[652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,645,860,633,877,615,901,592,931,579,947,573,950,575,942,585,926,594,911,602,898,611,886,619,877,627,870,634,864,640,859,645,855,648,853,651,852,652,851,653,851,653,852,653,852,653,851,653,851,653,851,653,851,653,851,653,851,653,851,653,851,653,850,652,850,650,849,647,849,644,850,641,852,638,855,638,860,640,866,645,875,652,885,662,898,672,911,684,924,694,937,704,949,713,959,720,967,726,974,731,980,734,984,731,979,722,964,707,939,685,904,669,878,658,860,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,658,862,669,883,685,914,708,957,724,988,735,1009,741,1020,741,1020,741,1020,741,1020,741,1020,741,1020,741,1020,741,1010,739,981,730,944,714,903,689,858,655,816,608,778,544,747,451,752,311,833,131,974,-60,1110,-202,1218,-250,1282,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300];
+  var liveOn=false,lt=0,slosh=0,ph=0,swA=0,swV=0,full=0,Lm=0;
+  function live(now){
+    var s=shots[cur],dt=Math.min(.05,Math.max(.001,(now-lt)/1000));lt=now;var v=MS.v||0,p=MS.p||0;
+    if(s===billEl){
+      slosh+=(v-slosh)*(1-Math.exp(-dt*(v>slosh?14:1.6)));ph+=dt*(1.1+slosh*5);
+      var lv=Math.min(1,p/.26);lv=1-Math.pow(1-lv,1.5);
+      if(lv>=1){if(full!==1){full=1;bF.style.clipPath='none';bL.style.opacity=0;}}
+      else{full=0;var pts='',ply='',y0=(1-lv)*100;for(var k=0;k<=32;k++){var x=k/32,y=y0+(.3+slosh*2.4)*Math.sin(x*10+ph)+slosh*1.3*Math.sin(x*19.5-ph*1.4);pts+=(x*100).toFixed(1)+'% '+y.toFixed(2)+'%,';ply+=(x*100).toFixed(1)+','+y.toFixed(2)+' ';}
+        bF.style.clipPath='polygon('+pts+'100% 100%,0% 100%)';bP.setAttribute('points',ply);bL.style.opacity=Math.min(1,lv*12,(1-lv)*7).toFixed(2);}
+      swV+=(-swA*13-swV*1.5+v*(MS.d||1)*46)*dt;swA+=swV*dt;swA=Math.max(-8,Math.min(8,swA));
+      bU.style.setProperty('--sw',(swA+1.3*Math.sin(now/1000*.9)).toFixed(2)+'deg');
+    }else if(s===mir){
+      var n=ET.length/2,f=Math.max(0,Math.min(n-1,Math.round(p*(n-1)))),E=Math.max(0,Math.min(1,(224-f)/5));
+      var env=Math.max(0,Math.min(1,(p-.03)/.07)),T=env*E*(.24+.76*Math.min(1,Math.sqrt(v)*1.15));
+      Lm+=(T-Lm)*(1-Math.exp(-dt*(T>Lm?9:1.25)));
+      var fr=mir.querySelector('.fr'),a=fr.getBoundingClientRect(),b0=mir.getBoundingClientRect(),sc=Math.max(a.width/1920,a.height/804);
+      var x=a.left-b0.left+a.width/2+(ET[f*2]/1000-.5)*1920*sc,y=a.top-b0.top+a.height/2+(ET[f*2+1]/1000-.5)*804*sc,vm=Math.max(innerWidth,innerHeight);
+      if(E>=1)y=Math.min(y,b0.height-70);
+      mir.style.setProperty('--mx',x.toFixed(1)+'px');mir.style.setProperty('--my',y.toFixed(1)+'px');
+      var r1=Lm*Lm*.36*vm,r3=(.035+Math.pow(Lm,1.35)*1.5)*vm;
+      mD.style.background='radial-gradient(circle at '+x.toFixed(1)+'px '+y.toFixed(1)+'px,rgba(0,0,0,0) '+r1.toFixed(0)+'px,rgba(0,0,0,.6) '+((r1+r3)/2).toFixed(0)+'px,#000 '+r3.toFixed(0)+'px)';
+      var op=1-Math.max(0,Math.min(1,(Lm-.68)/.3))*.94;                      /* after the cigarette is flicked away the warmth is gone: the film stays in its own cold light */
+      mD.style.opacity=(op*E+.42*(1-E)*env).toFixed(3);
+      mW.style.opacity=(E*Math.max(0,Math.min(.85,(Lm-.24*env)*1.25+.06))).toFixed(3);
+      mO.style.opacity=(E*Math.max(0,Math.min(1,1.15-Lm*2.6))).toFixed(3);
+    }else{liveOn=false;return;}
+    requestAnimationFrame(live);
+  }
+  function kick(){if(!liveOn&&!still&&(shots[cur]===billEl||shots[cur]===mir)){liveOn=true;lt=performance.now();requestAnimationFrame(live);}}
   [].forEach.call(document.querySelectorAll('.wall'),function(s){s._wall=[].slice.call(s.querySelectorAll('.pt'));s._tr=s.querySelector('.track');});
   [].forEach.call(document.querySelectorAll('.minis'),function(s){s._minis=[].slice.call(s.querySelectorAll('.mini'));s._cap=s.querySelector('.mcap');s._minis.forEach(function(f,k3){f.addEventListener('click',function(){var si=shots.indexOf(s);scrollTo(0,(starts[si]+(+s.dataset.len)*(k3+.06)/s._minis.length)*vh());});});s._minis.forEach(function(f){var v=f.querySelector('video');f._v=v;v._want=0;v.addEventListener('seeked',function(){if(Math.abs(v.currentTime-v._want)>.03&&!v.seeking)v.currentTime=v._want;});});});
   var isFile=location.protocol==='file:';
@@ -443,7 +462,6 @@ body.gl .intro>p{color:var(--cream);opacity:calc(.9 - var(--p)*6);font-size:clam
     for(var k=0;k<shots.length;k++){if(y<starts[k]+ +shots[k].dataset.len){i=k;break;}}
     var s=shots[i],p=Math.min(1,Math.max(0,(y-starts[i])/+s.dataset.len));
     s.style.setProperty('--p',p.toFixed(4));
-    if(s._e2){s.style.setProperty('--f',Math.pow(Math.sin(Math.PI*Math.min(1,Math.max(0,(p-.06)/.88))),1.6).toFixed(3));}
     var sv=s._sv;if(sv){var d=sv.duration;if(d&&isFinite(d)){var t=Math.min(d-.03,Math.max(0,p*d));sv._want=t;if(!sv.seeking&&Math.abs(sv.currentTime-t)>.012)sv.currentTime=t;}}
     if(s._minis){var mn=s._minis.length,seg=Math.min(mn-1,Math.floor(p*mn)),mq=Math.min(1,Math.max(0,p*mn-seg));
       if(seg!==s._seg||i!==cur){s._seg=seg;s._minis.forEach(function(f,k2){f.classList.toggle('lit',k2===seg);});s._c=s._minis[seg].dataset.c;var fc=s._minis[seg].querySelector('figcaption');s._cap.innerHTML='<b>'+fc.firstChild.textContent+'</b><small>'+fc.querySelector('small').textContent+' · '+(seg+1)+' / '+mn+'</small>';}
@@ -477,8 +495,8 @@ body.gl .intro>p{color:var(--cream);opacity:calc(.9 - var(--p)*6);font-size:clam
     if(!still)turn.style.transform='rotate('+(y*1.6)+'deg)';
   }
   var tick=false,ly=scrollY,vt=0;
-  addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(function(){MS.v=Math.min(1,Math.abs(scrollY-ly)/innerHeight*16);ly=scrollY;clearTimeout(vt);vt=setTimeout(function(){MS.v=0;glow();},90);frame();glow();tick=false;});}},{passive:true});
-  addEventListener('resize',frame);frame();
+  addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(function(){MS.v=Math.min(1,Math.abs(scrollY-ly)/innerHeight*16);if(scrollY!==ly)MS.d=scrollY>ly?1:-1;ly=scrollY;clearTimeout(vt);vt=setTimeout(function(){MS.v=0;},90);frame();kick();tick=false;});}},{passive:true});
+  addEventListener('resize',frame);frame();kick();
   document.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();var i=shots.indexOf(document.getElementById(b.dataset.go)),q=shots[i],g=q.dataset.gl,ln=+q.dataset.len;
     /* land where the sign is already written and the words are up, not at the cut */
     var into=(i&&(g==='card'||g==='soft')&&!still)?Math.min(ln*.5,58*Math.min(1,ln/110)):0;scrollTo({top:(starts[i]+into)*vh()+(i?2:0),behavior:'auto'});});});
