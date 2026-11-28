@@ -11,11 +11,10 @@
 <meta property="og:site_name" content="Studio Misъl">
 <meta property="og:title" content="Studio Misъl — films about what happens inside your head">
 <meta property="og:description" content="An independent animation studio of two. One thought at a time, each in its own light.">
-<meta property="og:image" content="https://studiomisal.com/media/og.jpg">
+<meta property="og:image" content="https://next.studiomisal.com/media/og.jpg">
 <meta property="og:url" content="https://next.studiomisal.com/">
 <meta name="robots" content="noindex">
 
-<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:card" content="summary_large_image">
 <style>
 @font-face{font-family:'Montserrat';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/montserrat-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -179,14 +178,18 @@ canvas.hal{width:100%;height:100%;transform:none}
 #grain{position:fixed;inset:-120px;z-index:15;pointer-events:none;opacity:.2;mix-blend-mode:overlay;animation:grain .7s steps(1) infinite}
 @keyframes grain{0%{transform:translate(0,0)}14%{transform:translate(-37px,61px)}28%{transform:translate(53px,-22px)}42%{transform:translate(-71px,-48px)}57%{transform:translate(29px,83px)}71%{transform:translate(-11px,-90px)}85%{transform:translate(77px,37px)}}
 @media (prefers-reduced-motion:reduce){#grain{animation:none}}
-@media (max-aspect-ratio:1/1){.fr{inset:auto 0;top:50%;height:auto;aspect-ratio:2.39/1;translate:0 -50%;box-shadow:0 0 0 1px rgba(0,0,0,.5),0 0 90px rgba(0,0,0,.6)}.fr~.shade{background:none}.shot .sub{bottom:clamp(104px,19vh,220px)}}
+.rot,.mirey .mq{display:none}
+@media (max-aspect-ratio:1/1){.screen{--ft:clamp(92px,12.4svh,112px);--fh:min(125vw,59svh)}.fr{inset:auto 0;top:var(--ft);height:var(--fh);aspect-ratio:auto;translate:none;box-shadow:0 0 0 1px rgba(0,0,0,.5),0 0 90px rgba(0,0,0,.6)}.fr~.shade{background:none}.shot .sub{bottom:auto;top:calc(var(--ft) + var(--fh) + 20px);max-width:calc(100vw - var(--pad)*2);font-size:clamp(18px,5vw,24px)}
+  .mirey .mq{display:block}.mirey .sub{top:auto;bottom:clamp(64px,10svh,96px);font-size:12px}.mirey .sub .k{margin:0 0 6px}}
+.mirey .mq{position:absolute;left:var(--pad);right:var(--pad);top:calc(var(--ft) + var(--fh) + 20px);margin:0;font-family:'Jost','Montserrat',sans-serif;font-style:italic;font-weight:300;font-size:clamp(19px,5.4vw,26px);line-height:1.25;color:var(--cream);min-height:2.6em;transition:opacity .25s}
+@media (max-aspect-ratio:1/1) and (pointer:coarse){.rot{display:block;margin:14px 0 0;font:400 9px/1.4 'Montserrat',sans-serif;font-style:normal;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}}
 .shot.peek{opacity:1;visibility:visible;z-index:5;-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 calc(var(--iris) - 10px),transparent var(--iris));mask-image:radial-gradient(circle at 50% 50%,#000 calc(var(--iris) - 10px),transparent var(--iris))}
 .shot.peek.nx .sub{opacity:0}
 #iris{position:absolute;left:50%;top:50%;z-index:6;width:0;height:0;translate:-50% -50%;border-radius:50%;pointer-events:none;display:none;border:1.5px solid color-mix(in srgb,var(--light) 55%,#fff);box-shadow:0 0 18px var(--light),0 0 70px var(--light),0 0 160px -10px var(--light),inset 0 0 26px var(--light),inset 0 0 90px -20px var(--light)}
 @media (max-height:480px){.hint{display:none}}
 /* next: quiet screens. The sign is an event; words stand on black with one line of light. */
 .card h2::after{content:"";display:block;width:min(170px,28vw);height:1px;margin:clamp(18px,3vh,30px) auto 0;background:var(--light);box-shadow:0 0 12px var(--light),0 0 44px var(--light)}
-.top nav button:not(.here) i{background:#5b4b47!important;box-shadow:none!important}
+.top nav button:not(.here) i{box-shadow:0 0 6px 0 var(--c);opacity:.8}
 .mini{height:46%;filter:saturate(.45) brightness(.45)}
 body.gl .intro>p{color:var(--cream);opacity:calc(.9 - var(--p)*6);font-size:clamp(17px,1.7vw,24px)}
 .people{margin-top:26px}
@@ -284,9 +287,9 @@ body.gl .intro>p{color:var(--cream);opacity:calc(.9 - var(--p)*6);font-size:clam
     <p class="meta caps">3D animated short · 5 min · 2026</p>
     <button class="btn" data-watch>▶ Watch the film</button>
   </section>
-  <section class="shot" data-len="210" data-light="#EF3038" data-t0="0" data-t1="24.5"><video class="m" data-scrub data-src="media/s-grass.mp4" poster="media/s-grass.jpg" muted playsinline preload="none" aria-label="She lies in bright green grass as the camera rises away"></video><div class="shade"></div><p class="sub"><span class="k">A visual poem</span>The invisible battles we wage with ourselves.</p></section>
+  <section class="shot" data-len="210" data-light="#EF3038" data-t0="0" data-t1="24.5"><video class="m" data-scrub data-src="media/s-grass.mp4" poster="media/s-grass.jpg" muted playsinline preload="none" aria-label="She lies in bright green grass as the camera rises away"></video><div class="shade"></div><p class="sub"><span class="k">A visual poem</span>The invisible battles we wage with ourselves.<span class="rot">↻ Turn your phone for the full frame</span></p></section>
   <section class="shot" data-len="250" data-light="#EF3038" data-t0="68" data-t1="89"><video class="m" data-scrub data-src="media/s-phone.mp4" poster="media/s-phone.jpg" muted playsinline preload="none" aria-label="A phone throws a blue beam into the red room"></video><div class="shade"></div><p class="sub"><span class="k">Act one</span>Gloomy Sunday</p></section>
-  <section class="shot" data-len="330" data-light="#EF3038"><video class="m" data-scrub data-src="media/s-wall.mp4" poster="media/s-wall.jpg" muted playsinline preload="none" aria-label="The camera drifts through the red room past the paintings on her walls and settles on a framed picture of two girls on the bookshelf"></video><div class="shade"></div><p class="sub"><span class="k">On her walls</span>Painted by hand, for the film.</p></section>
+  <section class="shot" data-len="330" data-light="#EF3038"><video class="m" data-scrub data-src="media/s-wall.mp4" poster="media/s-wall.jpg" muted playsinline preload="none" aria-label="The camera drifts through the red room past the paintings on her walls and settles on a framed picture of two girls on the bookshelf"></video><div class="shade"></div><p class="sub"><span class="k">On her walls</span>The paintings in the red room.</p></section>
   <section class="shot" data-len="340" data-light="#EF3038" data-t0="225" data-t1="250"><video class="m" data-scrub data-src="media/s-wine.mp4" poster="media/s-wine.jpg" muted playsinline preload="none" aria-label="The camera dives into a glass of red wine until the wine becomes a sky full of stars"></video><div class="shade"></div><p class="sub"><span class="k">Act two · Daydream</span>Where everything was formed</p></section>
   <section class="shot" data-len="200" data-light="#EF3038" data-t0="265" data-t1="273"><video class="m" data-scrub data-src="media/s-pill.mp4" poster="media/s-pill.jpg" muted playsinline preload="none" aria-label="A hand reaches for a glowing capsule"></video><div class="shade"></div><p class="sub">You don’t die when you hit the ground.</p></section>
 
@@ -305,8 +308,8 @@ body.gl .intro>p{color:var(--cream);opacity:calc(.9 - var(--p)*6);font-size:clam
     </figure>
     <div class="txt">
       <p class="kicker caps">Logline</p>
-      <p class="log">One night in a red room. A young woman reaches for everything that promises to quiet her head, and falls through all of it.</p>
-      <p class="fine">Dedicated to those who are still falling.</p>
+      <p class="log">The illusion of freefall often looks a lot like flying.</p>
+      <p class="fine">A surrealist visual exploration of the seduction of letting go — and the quiet, daily struggle to stand back up.<br><br>5 min 20 · 2026 · Dedicated to those who are still falling.</p>
       <button class="btn" data-watch>▶ Watch the film</button>
     </div>
   </section>
@@ -320,7 +323,7 @@ body.gl .intro>p{color:var(--cream);opacity:calc(.9 - var(--p)*6);font-size:clam
     <p class="meta caps">3D animated miniature · 23 sec · 2026</p>
   </section>
   
-  <section class="shot mirey" data-len="460" data-light="#8A4DFF"><video class="m" data-scrub data-src="media/s-mirey.mp4" poster="media/s-mirey.jpg" muted playsinline preload="none" aria-label="Mirey, the whole film: a face in violet dark, a cigarette, and Oscar Wilde's line about the perfect pleasure"></video><div class="shade"></div><i class="dark" aria-hidden="true"></i><i class="warm" aria-hidden="true"></i><i class="dot" aria-hidden="true"></i><p class="sub"><span class="k" style="margin:0">The whole film · it burns while you scroll</span><small>Words: Oscar Wilde, The Picture of Dorian Gray</small></p></section>
+  <section class="shot mirey" data-len="460" data-light="#8A4DFF"><video class="m" data-scrub data-src="media/s-mirey.mp4" poster="media/s-mirey.jpg" muted playsinline preload="none" aria-label="Mirey, the whole film: a face in violet dark, a cigarette, and Oscar Wilde's line about the perfect pleasure"></video><div class="shade"></div><i class="dark" aria-hidden="true"></i><i class="warm" aria-hidden="true"></i><i class="dot" aria-hidden="true"></i><p class="mq" aria-hidden="true"></p><p class="sub"><span class="k" style="margin:0">The whole film · it burns while you scroll</span><small>Words: Oscar Wilde, The Picture of Dorian Gray · <a href="https://vimeo.com/1174596448" data-watch="1174596448" style="color:inherit">Watch with sound</a></small></p></section>
 
   <!-- DON'T PANIC -->
   <section class="shot card" data-gl="card" id="dont-panic" data-len="110" data-light="#1ABBBC">
@@ -357,16 +360,16 @@ body.gl .intro>p{color:var(--cream);opacity:calc(.9 - var(--p)*6);font-size:clam
     <p class="kicker caps">Мисъл · /mee-suhl/ · Bulgarian for thought</p>
     <p class="say">We are two people making animated films about the thoughts that <em>won’t leave you alone</em>. One thought per film. Each in its own colour.</p>
     <div class="people">
-      <p><b>Alex Deliev</b><span>Direction, animation, light</span></p>
-      <p><b>Sevgyul Choban</b><span>Characters, design, paintings</span></p>
+      <p><b>Alex Deliev</b><span>Direction, animation, lighting, sound</span></p>
+      <p><b>Sevgyul Choban</b><span>Characters, backgrounds, voice</span></p>
     </div>
   </section>
   <section class="shot card" data-gl="soft" id="end" data-len="100" data-light="#EF3038">
     <p class="kicker caps">Festivals · screenings · collaborations</p>
-    <a class="big" href="https://www.instagram.com/studiomisal/" target="_blank" rel="noopener">@studiomisal</a>
+    <a class="big" style="font-size:clamp(20px,4.7vw,84px)" href="mailto:creative@studiomisal.com">creative@studiomisal.com</a>
     <div class="links">
       <a href="https://www.instagram.com/studiomisal/" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://vimeo.com/1198212043" target="_blank" rel="noopener">Vimeo</a>
+      <a href="https://vimeo.com/alexdeliev" target="_blank" rel="noopener">Vimeo</a>
       <a href="https://www.facebook.com/StudioMisal" target="_blank" rel="noopener">Facebook</a>
     </div>
     <p class="fine">© <span id="year">2026</span> Studio Misъl · For those who are still falling.</p>
@@ -408,7 +411,8 @@ body.gl .intro>p{color:var(--cream);opacity:calc(.9 - var(--p)*6);font-size:clam
   var billEl=document.querySelector('.bill');if(billEl&&matchMedia('(hover:hover)').matches)addEventListener('pointermove',function(e){if(!billEl.classList.contains('on'))return;billEl.style.setProperty('--tx',(e.clientX/innerWidth*2-1).toFixed(3));billEl.style.setProperty('--ty',(e.clientY/innerHeight*2-1).toFixed(3));},{passive:true});
   /* live loop: runs only while the poster or Mirey is on screen */
   var bF=billEl&&billEl.querySelector('.field'),bL=billEl&&billEl.querySelector('.lip'),bP=bL&&bL.querySelector('polyline'),bU=billEl&&billEl.querySelector('.um');
-  var mir=document.querySelector('.shot.mirey'),mD=mir&&mir.querySelector('.dark'),mW=mir&&mir.querySelector('.warm'),mO=mir&&mir.querySelector('.dot'),ET=[652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,645,860,633,877,615,901,592,931,579,947,573,950,575,942,585,926,594,911,602,898,611,886,619,877,627,870,634,864,640,859,645,855,648,853,651,852,652,851,653,851,653,852,653,852,653,851,653,851,653,851,653,851,653,851,653,851,653,851,653,851,653,850,652,850,650,849,647,849,644,850,641,852,638,855,638,860,640,866,645,875,652,885,662,898,672,911,684,924,694,937,704,949,713,959,720,967,726,974,731,980,734,984,731,979,722,964,707,939,685,904,669,878,658,860,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,658,862,669,883,685,914,708,957,724,988,735,1009,741,1020,741,1020,741,1020,741,1020,741,1020,741,1020,741,1020,741,1010,739,981,730,944,714,903,689,858,655,816,608,778,544,747,451,752,311,833,131,974,-60,1110,-202,1218,-250,1282,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300];
+  var MQ=[[100,116,'A cigarette…'],[116,142,'is the perfect type'],[142,160,'is the perfect type of a perfect pleasure.'],[200,223,'It is exquisite…'],[223,241,'and it leaves'],[241,258,'and it leaves one'],[258,276,'and it leaves one unsatisfied.']];
+  var mir=document.querySelector('.shot.mirey'),mV=mir&&mir.querySelector('video'),mQ=mir&&mir.querySelector('.mq'),mD=mir&&mir.querySelector('.dark'),mW=mir&&mir.querySelector('.warm'),mO=mir&&mir.querySelector('.dot'),ET=[652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,645,860,633,877,615,901,592,931,579,947,573,950,575,942,585,926,594,911,602,898,611,886,619,877,627,870,634,864,640,859,645,855,648,853,651,852,652,851,653,851,653,852,653,852,653,851,653,851,653,851,653,851,653,851,653,851,653,851,653,851,653,850,652,850,650,849,647,849,644,850,641,852,638,855,638,860,640,866,645,875,652,885,662,898,672,911,684,924,694,937,704,949,713,959,720,967,726,974,731,980,734,984,731,979,722,964,707,939,685,904,669,878,658,860,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,652,851,658,862,669,883,685,914,708,957,724,988,735,1009,741,1020,741,1020,741,1020,741,1020,741,1020,741,1020,741,1020,741,1010,739,981,730,944,714,903,689,858,655,816,608,778,544,747,451,752,311,833,131,974,-60,1110,-202,1218,-250,1282,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300,-250,1300];
   var liveOn=false,lt=0,slosh=0,ph=0,swA=0,swV=0,full=0,Lm=0;
   function live(now){
     var s=shots[cur],dt=Math.min(.05,Math.max(.001,(now-lt)/1000));lt=now;var v=MS.v||0,p=MS.p||0;
@@ -424,8 +428,9 @@ body.gl .intro>p{color:var(--cream);opacity:calc(.9 - var(--p)*6);font-size:clam
       var n=ET.length/2,f=Math.max(0,Math.min(n-1,Math.round(p*(n-1)))),E=Math.max(0,Math.min(1,(224-f)/5));
       var env=Math.max(0,Math.min(1,(p-.03)/.07)),T=env*E*(.24+.76*Math.min(1,Math.sqrt(v)*1.15));
       Lm+=(T-Lm)*(1-Math.exp(-dt*(T>Lm?9:1.25)));
-      var fr=mir.querySelector('.fr'),a=fr.getBoundingClientRect(),b0=mir.getBoundingClientRect(),sc=Math.max(a.width/1920,a.height/804);
-      var x=a.left-b0.left+a.width/2+(ET[f*2]/1000-.5)*1920*sc,y=a.top-b0.top+a.height/2+(ET[f*2+1]/1000-.5)*804*sc,vm=Math.max(innerWidth,innerHeight);
+      var fr=mir.querySelector('.fr'),a=fr.getBoundingClientRect(),b0=mir.getBoundingClientRect(),vw=mV.videoWidth||(mqP.matches?644:1920),off=vw<1000?983.6:0,sc=Math.max(a.width/vw,a.height/804);
+      if(mQ){var ql='';if(mqP.matches)for(var qi=0;qi<MQ.length;qi++)if(f>=MQ[qi][0]&&f<MQ[qi][1])ql=MQ[qi][2];if(ql!==mQ._t){mQ._t=ql;mQ.textContent=ql;}}
+      var x=a.left-b0.left+a.width/2+(ET[f*2]/1000*1920-off-vw/2)*sc,y=a.top-b0.top+a.height/2+(ET[f*2+1]/1000-.5)*804*sc,vm=Math.max(innerWidth,innerHeight);
       if(E>=1)y=Math.min(y,b0.height-70);
       mir.style.setProperty('--mx',x.toFixed(1)+'px');mir.style.setProperty('--my',y.toFixed(1)+'px');
       var r1=Lm*Lm*.36*vm,r3=(.035+Math.pow(Lm,1.35)*1.5)*vm;
@@ -443,7 +448,8 @@ body.gl .intro>p{color:var(--cream);opacity:calc(.9 - var(--p)*6);font-size:clam
   var isFile=location.protocol==='file:';
   /* phones and data-saving connections get the lighter films */
   var cn=navigator.connection||{},lite=Math.min(screen.width,screen.height)<700||cn.saveData||/2g|3g/.test(cn.effectiveType||'');
-  function loadV(v){if(v._ld)return;v._ld=1;var u=v.getAttribute('data-src');if(lite&&/media\/s-/.test(u))u=u.replace('.mp4','-m.mp4');
+  var mqP=matchMedia('(max-aspect-ratio:1/1)');
+  function loadV(v){if(v._ld)return;v._ld=1;var u=v.getAttribute('data-src');if(/media\/s-/.test(u)){if(mqP.matches)u=u.replace('.mp4','-p.mp4');else if(lite)u=u.replace('.mp4','-m.mp4');}
     function direct(){v.preload='auto';v.src=u;v.load();}
     if(isFile||!window.fetch){direct();return;}
     fetch(u).then(function(r){if(!r.ok)throw 0;return r.blob();}).then(function(b){v.src=URL.createObjectURL(b);v.load();}).catch(direct);}
@@ -497,13 +503,15 @@ body.gl .intro>p{color:var(--cream);opacity:calc(.9 - var(--p)*6);font-size:clam
   var tick=false,ly=scrollY,vt=0;
   addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(function(){MS.v=Math.min(1,Math.abs(scrollY-ly)/innerHeight*16);if(scrollY!==ly)MS.d=scrollY>ly?1:-1;ly=scrollY;clearTimeout(vt);vt=setTimeout(function(){MS.v=0;},90);frame();kick();tick=false;});}},{passive:true});
   addEventListener('resize',frame);frame();kick();
-  document.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();var i=shots.indexOf(document.getElementById(b.dataset.go)),q=shots[i],g=q.dataset.gl,ln=+q.dataset.len;
+  (mqP.addEventListener?mqP.addEventListener.bind(mqP,'change'):mqP.addListener.bind(mqP))(function(){[].forEach.call(document.querySelectorAll('video[data-src]'),function(v){if(v._ld&&/media\/s-/.test(v.getAttribute('data-src'))){v._ld=0;}});need(cur);frame();});
+  var h0=location.hash.slice(1);if(h0){var nb=document.querySelector('.top nav [data-go="'+h0+'"]');if(nb)setTimeout(function(){nb.click();},80);}
+  document.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();try{history.replaceState(null,'','#'+b.dataset.go);}catch(_){}var i=shots.indexOf(document.getElementById(b.dataset.go)),q=shots[i],g=q.dataset.gl,ln=+q.dataset.len;
     /* land where the sign is already written and the words are up, not at the cut */
     var into=(i&&(g==='card'||g==='soft')&&!still)?Math.min(ln*.5,58*Math.min(1,ln/110)):0;scrollTo({top:(starts[i]+into)*vh()+(i?2:0),behavior:'auto'});});});
   document.querySelector('.skip').addEventListener('click',function(e){e.preventDefault();scrollTo(0,starts[shots.length-1]*vh()+2);});
   var dlg=document.getElementById('cinema'),ifr=dlg.querySelector('iframe');
   tcEl.querySelector('button').addEventListener('click',function(){ifr.src='https://player.vimeo.com/video/1198212043?autoplay=1&title=0&byline=0&portrait=0&color=EF3038#t='+Math.floor(filmT)+'s';dlg.showModal();});
-  document.querySelectorAll('[data-watch]').forEach(function(b){b.addEventListener('click',function(){ifr.src='https://player.vimeo.com/video/1198212043?autoplay=1&title=0&byline=0&portrait=0&color=EF3038';dlg.showModal();});});
+  document.querySelectorAll('[data-watch]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();ifr.src='https://player.vimeo.com/video/'+(b.getAttribute('data-watch')||'1198212043')+'?autoplay=1&title=0&byline=0&portrait=0&color=EF3038';dlg.showModal();});});
   function shut(){ifr.src='about:blank';if(dlg.open)dlg.close();}
   document.getElementById('close').addEventListener('click',shut);dlg.addEventListener('close',function(){ifr.src='about:blank';});
   dlg.addEventListener('click',function(e){if(e.target===dlg)shut();});
