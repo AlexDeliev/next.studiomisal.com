@@ -270,10 +270,10 @@ function start() {
   // ---- the smoke: panic, standing. A volume marched per pixel, lit from behind.
   const smokeMat = new THREE.ShaderMaterial({
     depthTest: false, depthWrite: false,
-    uniforms: { uT: { value: 0 }, uAspect: { value: 1 }, uBlink: { value: 1 }, uSmile: { value: 0 }, uM: { value: new THREE.Vector2() }, uCol: { value: new THREE.Color('#1ABBBC') } },
+    uniforms: { uN: { value: 44 }, uT: { value: 0 }, uAspect: { value: 1 }, uBlink: { value: 1 }, uSmile: { value: 0 }, uM: { value: new THREE.Vector2() }, uCol: { value: new THREE.Color('#1ABBBC') } },
     vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.,1.); }`,
     fragmentShader: `precision highp float;
-uniform float uT,uAspect,uBlink,uSmile; uniform vec2 uM; uniform vec3 uCol; varying vec2 vUv;
+uniform float uT,uAspect,uBlink,uSmile,uN; uniform vec2 uM; uniform vec3 uCol; varying vec2 vUv;
 float hash(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
 float noise(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);
  return mix(mix(mix(hash(i),hash(i+vec3(1,0,0)),f.x),mix(hash(i+vec3(0,1,0)),hash(i+vec3(1,1,0)),f.x),f.y),
@@ -323,10 +323,10 @@ void main(){
  float ta=max(max(tn.x,tn.y),tn.z), tb=min(min(tf.x,tf.y),tf.z);
  vec3 acc=vec3(0.); float T=1.;
  if(tb>ta){
-  float st=(tb-ta)/44., t=ta+st*hash(vec3(gl_FragCoord.xy,fract(uT)*91.));
+  float st=(tb-ta)/uN, t=ta+st*hash(vec3(gl_FragCoord.xy,fract(uT)*91.));
   vec3 L=normalize(vec3(-.35,.55,-.75));
   float fl=.78+.22*noise(vec3(uT*2.3,1.7,4.1))+.1*sin(uT*17.)*noise(vec3(uT*.9,8.,2.));
-  for(int i=0;i<44;i++){
+  for(int i=0;i<44;i++){ if(float(i)>=uN)break;
    vec3 p=ro+rd*t; float d=dens(p); vec4 fa=face(p);
    if(d>.01){
     gCarve=0.; float lit=exp(-dens(p+L*.22)*3.2); gCarve=1.;
@@ -347,7 +347,7 @@ void main(){
   smoke.frustumCulled = false; smoke.visible = false; scene.add(smoke);
 
   // ---- post
-  const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 4 }));
+  const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: Math.min(innerWidth, innerHeight) < 700 ? 0 : 4 }));
   composer.addPass(new RenderPass(scene, camera));
   const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), .7, .35, .12);
   composer.addPass(bloom); composer.addPass(new OutputPass());
@@ -357,7 +357,7 @@ void main(){
     W = host.clientWidth || innerWidth; H = host.clientHeight || innerHeight;
     const pr = Math.min(devicePixelRatio || 1, 1.75);
     renderer.setPixelRatio(pr); renderer.setSize(W, H); composer.setPixelRatio(pr); composer.setSize(W, H);
-    camera.aspect = W / H; camera.updateProjectionMatrix();
+    camera.aspect = W / H; camera.updateProjectionMatrix(); state.resized = true;
     const frac = .6 * Math.min(W, H) / H;                  // logo radius as a share of half the height
     D = 1 / (Math.tan(THREE.MathUtils.degToRad(20)) * frac);
     document.documentElement.style.setProperty('--u', (.2 * .3 * Math.min(W, H)).toFixed(2) + 'px');
@@ -390,6 +390,12 @@ void main(){
   const ease = (t) => t * t * (3 - 2 * t), clamp = (t) => Math.min(1, Math.max(0, t));
   const col = new THREE.Color(), t0 = performance.now();
   let lastKind = '', vsm = 0;
+  const coarse = Math.min(innerWidth, innerHeight) < 700 || (matchMedia && matchMedia('(pointer:coarse)').matches);
+  const qForce = /[?&]q=([012])/.exec(location.search);
+  let tier = qForce ? +qForce[1] : coarse ? 1 : 2, qAvg = 16, qN = 0;
+  if ((navigator.deviceMemory && navigator.deviceMemory <= 2) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2)) tier = Math.min(tier, 0);
+  let dbg = null;
+  if (/[?&]fps/.test(location.search)) { dbg = document.createElement('div'); dbg.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:99;font:11px/1.4 monospace;color:#9f9;background:rgba(0,0,0,.7);padding:4px 7px;pointer-events:none'; document.body.appendChild(dbg); }
 
   function tick(now) { requestAnimationFrame(tick); if (!state.manual) frame(now); }
   window.MSdraw = () => frame(performance.now());
@@ -467,7 +473,19 @@ void main(){
       const ph = (t + 6) % 11; if (ph > 5.8 && ph < 10.6) u.uBlink.value = clamp(p * 4 + .35); u.uSmile.value = still ? 1 : ease(clamp((ph - 6) / 1.1)) * (1 - ease(clamp((ph - 9.6) / 1)));
       bloom.strength = .28;
     }
-    if (k !== lastKind) { const pr = Math.min(devicePixelRatio || 1, isSmoke ? 1 : 1.75); renderer.setPixelRatio(pr); composer.setPixelRatio(pr); composer.setSize(W, H); }
+    if (state.resized) { state.resized = false; lastKind = ''; }
+    // ---- quality follows the device: measure how long frames really take and step down until it runs smoothly (never back up, so it cannot flutter)
+    const dtm = now - (frame.last || now); frame.last = now;
+    if (k === lastKind && dtm > 0 && dtm < 250 && !state.manual) {
+      qAvg += (dtm - qAvg) * .06; qN++;
+      if (qN > 50 && qAvg > 24 && tier > 0) { tier--; qN = 0; qAvg = 16; lastKind = ''; }
+    } else if (k !== lastKind) { qN = 0; qAvg = 16; }
+    if (k !== lastKind) {
+      const pr = Math.min(devicePixelRatio || 1, isSmoke ? [.7, .85, 1][tier] : [1, 1.35, 1.75][tier]); renderer.setPixelRatio(pr); composer.setPixelRatio(pr); composer.setSize(W, H);
+      swGeo.setDrawRange(0, Math.floor(SN * [.3, .6, 1][tier])); bloom.enabled = tier > 0 || !isSmoke; smokeMat.uniforms.uN.value = [22, 32, 44][tier];
+      if (dbg) dbg.dataset.t = tier;
+    }
+    if (dbg && qN % 20 === 0) dbg.textContent = 'quality ' + ['low', 'medium', 'high'][tier] + ' · ' + Math.round(1000 / Math.max(1, qAvg)) + ' fps · ' + renderer.domElement.width + '×' + renderer.domElement.height;
     if (k !== lastKind) { scene.background.copy(NIGHT); lastKind = k; }
     composer.render();
   }

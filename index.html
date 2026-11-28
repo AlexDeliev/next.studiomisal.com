@@ -207,6 +207,7 @@ body.gl .intro>p{color:var(--cream);opacity:calc(.9 - var(--p)*6);font-size:clam
 .wall .pt::before{content:"";position:absolute;left:50%;top:-26px;width:min(34%,160px);height:5px;translate:-50% 0;border-radius:3px;background:#2a2320}
 .wall .pt.lit::before{background:var(--peach);box-shadow:0 0 14px var(--peach),0 0 40px rgba(255,200,140,.6)}
 .wall .pt.lit::after{content:"";position:absolute;inset:-40% -25% 10%;pointer-events:none;background:radial-gradient(ellipse 48% 30% at 50% 30%,rgba(255,214,160,.2),transparent 72%);mix-blend-mode:screen}
+.bill .log{font-family:'Jost','Montserrat',sans-serif;font-style:italic;font-weight:300;font-size:clamp(19px,1.9vw,28px);line-height:1.3;color:var(--cream);max-width:24em}
 </style></head>
 <body>
 <a class="skip" href="#end">Skip to contact</a>
@@ -278,6 +279,8 @@ body.gl .intro>p{color:var(--cream);opacity:calc(.9 - var(--p)*6);font-size:clam
   <section class="shot bill" data-len="110" data-light="#EF3038">
     <img src="media/addiction-poster.jpg" alt="Addiction Vol.1 poster — a woman draped over a wine glass. A short film by Alex Deliev and Sevgyul Choban">
     <div>
+      <p class="kicker caps">Logline</p>
+      <p class="log">One night in a red room. A young woman reaches for everything that promises to quiet her head, and falls through all of it.</p>
       <p class="fine">Dedicated to those who are still falling.</p>
       <button class="btn" data-watch>▶ Watch the film</button>
     </div>
@@ -380,7 +383,9 @@ body.gl .intro>p{color:var(--cream);opacity:calc(.9 - var(--p)*6);font-size:clam
   [].forEach.call(document.querySelectorAll('.wall'),function(s){s._wall=[].slice.call(s.querySelectorAll('.pt'));s._tr=s.querySelector('.track');});
   [].forEach.call(document.querySelectorAll('.minis'),function(s){s._minis=[].slice.call(s.querySelectorAll('.mini'));s._cap=s.querySelector('.mcap');s._minis.forEach(function(f,k3){f.addEventListener('click',function(){var si=shots.indexOf(s);scrollTo(0,(starts[si]+(+s.dataset.len)*(k3+.06)/s._minis.length)*vh());});});s._minis.forEach(function(f){var v=f.querySelector('video');f._v=v;v._want=0;v.addEventListener('seeked',function(){if(Math.abs(v.currentTime-v._want)>.03&&!v.seeking)v.currentTime=v._want;});});});
   var isFile=location.protocol==='file:';
-  function loadV(v){if(v._ld)return;v._ld=1;var u=v.getAttribute('data-src');
+  /* phones and data-saving connections get the lighter films */
+  var cn=navigator.connection||{},lite=Math.min(screen.width,screen.height)<700||cn.saveData||/2g|3g/.test(cn.effectiveType||'');
+  function loadV(v){if(v._ld)return;v._ld=1;var u=v.getAttribute('data-src');if(lite&&/media\/s-/.test(u))u=u.replace('.mp4','-m.mp4');
     function direct(){v.preload='auto';v.src=u;v.load();}
     if(isFile||!window.fetch){direct();return;}
     fetch(u).then(function(r){if(!r.ok)throw 0;return r.blob();}).then(function(b){v.src=URL.createObjectURL(b);v.load();}).catch(direct);}
