@@ -271,10 +271,10 @@ function start() {
   // ---- the smoke: panic, standing. A volume marched per pixel, lit from behind.
   const smokeMat = new THREE.ShaderMaterial({
     depthTest: false, depthWrite: false,
-    uniforms: { uN: { value: 44 }, uT: { value: 0 }, uAspect: { value: 1 }, uBlink: { value: 1 }, uSmile: { value: 0 }, uM: { value: new THREE.Vector2() }, uCol: { value: new THREE.Color('#1ABBBC') } },
+    uniforms: { uN: { value: 44 }, uT: { value: 0 }, uAspect: { value: 1 }, uBlink: { value: 1 }, uSmile: { value: 0 }, uM: { value: new THREE.Vector2() }, uCol: { value: new THREE.Color('#1ABBBC') }, uIn: { value: 1 } },
     vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.,1.); }`,
     fragmentShader: `precision highp float;
-uniform float uT,uAspect,uBlink,uSmile,uN; uniform vec2 uM; uniform vec3 uCol; varying vec2 vUv;
+uniform float uT,uAspect,uBlink,uSmile,uN,uIn; uniform vec2 uM; uniform vec3 uCol; varying vec2 vUv;
 float hash(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
 float noise(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);
  return mix(mix(mix(hash(i),hash(i+vec3(1,0,0)),f.x),mix(hash(i+vec3(0,1,0)),hash(i+vec3(1,1,0)),f.x),f.y),
@@ -341,7 +341,7 @@ void main(){
    if(T<.02)break; t+=st;
   }
  }
- gl_FragColor=vec4(bg*T+acc,1.);
+ gl_FragColor=vec4((bg*T+acc)*uIn,1.);
 }`
   });
   const smoke = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), smokeMat);
@@ -475,6 +475,7 @@ void main(){
       u.uT.value = still ? 3 : t; u.uAspect.value = W / H; u.uM.value.set(m.x, m.y); u.uCol.value.copy(col);
       u.uBlink.value = (Math.sin(t * .45) > .965 ? 0 : 1) * clamp(p * 4 + .35);
       const ph = (t + 6) % 11; if (ph > 5.8 && ph < 10.6) u.uBlink.value = clamp(p * 4 + .35); u.uSmile.value = still ? 1 : ease(clamp((ph - 6) / 1.1)) * (1 - ease(clamp((ph - 9.6) / 1)));
+      u.uIn.value = still ? 1 : ease(clamp(p / .1)) * ease(clamp((1 - p) / .1));   // the monster comes out of the dark and goes back into it: no hard cut on either side
       bloom.strength = .28;
     }
     if (state.resized) { state.resized = false; lastKind = ''; }
