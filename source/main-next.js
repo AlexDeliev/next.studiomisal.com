@@ -431,7 +431,7 @@ void main(){
       const on = tt < 2.3 ? .5 : tt < 2.38 ? .16 : tt < 2.5 ? .95 : tt < 2.56 ? .3 : tt < 2.7 ? 1.05 : 1;
       const gone = 1 - clamp(F / 1.03);
       bloom.radius = .35;
-      U.uGain.value = on * (.6 + Math.sin(t * 2.1) * .035) * (1 - clamp((p - .4) / .4) * .7) * (1 + vel * .8);
+      U.uGain.value = on * (.6 + Math.sin(t * 2.1) * .035) * (1 - clamp((p - .4) / .4) * .34) * (1 + vel * .8);   // the sign keeps burning all the way down the well
       U.uColor.value.copy(col); U.uSpark.value = (state.spark != null ? state.spark : 1) * (1 - .5 * clamp(p * 2.5));
       const depth = ease(clamp(p / .55)) * 7;
       U.uDepth.value = depth;
