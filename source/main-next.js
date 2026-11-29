@@ -455,7 +455,7 @@ void main(){
       U.uColor.value.copy(col); U.uSpark.value = k === 'card' ? .55 : .45;
       const lum = col.r * .2126 + col.g * .7152 + col.b * .0722, even = Math.min(1, Math.max(.45, .5 / (lum + .3)));   // pale signs are turned down so the words stay readable
       // the sign is an event, not wallpaper: it is written, then it goes dark behind the words, and it returns only to leave
-      U.uGain.value = ((k === 'card' ? .34 : .13) * (1 + (1 - arrive) * .9) + dive * .22 + vel * (k === 'card' ? .75 : .4)) * even;   // as on the main site: the sign stays lit behind the words and flares with the scroll
+      U.uGain.value = ((k === 'card' ? .23 : .095) * (1 + (1 - arrive) * 1.5) + dive * .22 + vel * (k === 'card' ? .8 : .42)) * even;   // as on the main site: the sign stays lit behind the words and flares with the scroll
       const depth = (2.2 + p * 2.5) * (.25 + .75 * arrive) + dive * 4;
       U.uDepth.value = depth;
       const still0 = 1 - clamp(gone * 3);
