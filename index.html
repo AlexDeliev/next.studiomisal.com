@@ -200,7 +200,7 @@ body.gl .intro>p{color:var(--cream);opacity:calc(.9 - var(--p)*6);font-size:clam
 .people{margin-top:26px}
 /* the wall: a dark room, the camera passes the paintings, one picture light at a time */
 /* poster: the page becomes the one-sheet. Wine rises, the art surfaces, the lettering is the poster's own (layers rendered from the Illustrator file) */
-.bill{background:#050304;overflow:hidden;--H:min(96vh,128vw);--cx:50%;--cy:52vh;--a:clamp(0,calc((var(--p) - .2)*5),1);--t:clamp(0,calc((var(--p) - .3)*4.6),1);--v:clamp(0,calc((var(--p) - .47)*9),1);--c:clamp(0,calc((var(--p) - .5)*7),1)}
+.bill{background:#050304;overflow:hidden;--H:min(96vh,128vw);--cx:50%;--cy:52vh;--a0:clamp(0,calc((var(--p) - .2)*5),1);--t0:clamp(0,calc((var(--p) - .3)*4.6),1);--v0:clamp(0,calc((var(--p) - .47)*9),1);--c0:clamp(0,calc((var(--p) - .5)*7),1);--a:calc(var(--a0)*var(--a0)*(3 - 2*var(--a0)));--t:calc(var(--t0)*var(--t0)*(3 - 2*var(--t0)));--v:calc(var(--v0)*var(--v0)*(3 - 2*var(--v0)));--c:calc(var(--c0)*var(--c0)*(3 - 2*var(--c0)))}
 @media (min-aspect-ratio:5/4){.bill{--cx:41%}}
 .bill .field{position:absolute;inset:0;clip-path:inset(100% 0 0 0);background:radial-gradient(ellipse 78% 88% at var(--cx) var(--cy),transparent 46%,rgba(14,3,6,.6) 100%),radial-gradient(circle calc(var(--H)*.5) at var(--cx) var(--cy),rgb(210,98,61) 0.0%,rgb(194,87,60) 16.7%,rgb(176,78,59) 33.3%,rgb(158,72,58) 50.0%,rgb(140,61,57) 66.7%,rgb(121,54,53) 83.3%,rgb(104,47,48) 100.0%,rgb(100,44,49) 108.0%)}
 .bill .lip{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -214,14 +214,14 @@ body.gl .intro>p{color:var(--cream);opacity:calc(.9 - var(--p)*6);font-size:clam
 .bill .crd{left:6.3%;top:82.1%;width:87.11%;opacity:var(--c);transform:translate3d(calc(var(--tx,0)*6px),calc((1 - var(--c))*14px),0)}
 .bill .txt{position:absolute;left:calc(var(--cx) + var(--H)*.25);top:calc(var(--cy) + var(--H)*.02);translate:0 -50%;width:min(430px,calc(100% - var(--cx) - var(--H)*.25 - var(--pad)));display:flex;flex-direction:column;align-items:flex-start;gap:18px;text-align:left}
 .bill .txt p{margin:0}
-.bill .txt>*{opacity:clamp(0,calc((var(--p) - var(--d,.54))*9),1);transform:translateY(calc((1 - clamp(0,calc((var(--p) - var(--d,.54))*9),1))*14px))}
+.bill .txt>*{--q0:clamp(0,calc((var(--p) - var(--d,.54))*9),1);--q:calc(var(--q0)*var(--q0)*(3 - 2*var(--q0)));opacity:var(--q);transform:translateY(calc((1 - var(--q))*14px))}
 .bill .txt>:nth-child(2){--d:.58}.bill .txt>:nth-child(3){--d:.63}.bill .txt>:nth-child(4){--d:.67}
 .bill .kicker{color:rgba(255,241,222,.78)}
 .bill .log{font-family:'Jost','Montserrat',sans-serif;font-style:italic;font-weight:300;font-size:clamp(19px,1.9vw,28px);line-height:1.3;color:var(--cream);text-shadow:0 1px 24px rgba(60,10,14,.6)}
 .bill .fine{color:rgba(255,241,222,.7)}
 .bill .btn{border-color:rgba(255,241,222,.75);color:var(--cream);background:rgba(30,6,10,.28)}
 @media (max-aspect-ratio:5/4){.bill{--H:min(134vw,64vh);--cy:calc(8.5vh + var(--H)*.495)}.bill .txt{left:var(--pad);right:var(--pad);width:auto;top:calc(8.5vh + var(--H)*.935);translate:none;align-items:center;text-align:center;gap:11px}.bill .log{font-size:clamp(16px,4.3vw,22px)}}
-@media (max-aspect-ratio:1/1){.bill{--H:min(96svh,190vw);--cy:50svh;--k:clamp(0,calc((var(--p) - .6)*6),1)}
+@media (max-aspect-ratio:1/1){.bill{--H:min(96svh,190vw);--cy:50svh;--k0:clamp(0,calc((var(--p) - .6)*6),1);--k:calc(var(--k0)*var(--k0)*(3 - 2*var(--k0)))}
   .bill .art,.bill .um{opacity:calc(var(--a)*(1 - var(--k)*.72))}
   .bill .ttl{scale:.71}.bill .vol{scale:.71;transform-origin:-192% 420%}.bill .crd{scale:.78}
   .bill .txt{top:auto;bottom:calc(50svh - var(--H)*.3);gap:14px;padding:44px 0 0;background:radial-gradient(ellipse 80% 70% at 50% 58%,rgba(24,4,8,.6),transparent 75%)}
@@ -444,7 +444,7 @@ body.gl .intro>p{color:var(--cream);opacity:calc(.9 - var(--p)*6);font-size:clam
       Lm+=(T-Lm)*(1-Math.exp(-dt*(T>Lm?9:1.25)));
       var fr=mir._fr||(mir._fr=mir.querySelector('.fr')),a=fr.getBoundingClientRect(),b0=mir.getBoundingClientRect(),vw=mV.videoWidth||(mqP.matches?648:1920),vh=mV.videoHeight||(mqP.matches?1264:804),ex=ET[f*2]/1000,ey=ET[f*2+1]/1000,px,py;
       if(vw<1000){px=(ex-.536)/.288*vw;py=ey*vh;}else{px=ex*1920;py=ey*1080-138;}
-      if(mQ){var ql='';if(mqP.matches)for(var qi=0;qi<MQ.length;qi++)if(f>=MQ[qi][0]&&f<MQ[qi][1])ql=MQ[qi][2];if(ql!==mQ._t){mQ._t=ql;mQ.textContent=ql;}}
+      if(mQ){var ql='';if(mqP.matches)for(var qi=0;qi<MQ.length;qi++)if(f>=MQ[qi][0]&&f<MQ[qi][1])ql=MQ[qi][2];if(ql!==mQ._t){mQ._t=ql;mQ.textContent=ql;if(ql&&mQ.animate)mQ.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.7,.2,1)'});}}
       var sc=Math.max(a.width/vw,a.height/vh),x=a.left-b0.left+a.width/2+(px-vw/2)*sc,y=a.top-b0.top+a.height/2+(py-vh/2)*sc,vm=Math.max(innerWidth,innerHeight),fb=a.top-b0.top+a.height;
       y=Math.min(y,fb+vm*.05);
       var r1=Lm*Lm*.36*vm,r3=(.035+Math.pow(Lm,1.35)*1.5)*vm,op=1-Math.max(0,Math.min(1,(Lm-.68)/.3))*.94,
