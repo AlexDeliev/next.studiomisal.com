@@ -483,6 +483,7 @@ void main(){
     if (k !== lastKind) {
       const pr = Math.min(devicePixelRatio || 1, isSmoke ? [.7, .85, 1][tier] : [1, 1.35, 1.75][tier]); renderer.setPixelRatio(pr); composer.setPixelRatio(pr); composer.setSize(W, H);
       swGeo.setDrawRange(0, Math.floor(SN * [.3, .6, 1][tier])); bloom.enabled = tier > 0 || !isSmoke; smokeMat.uniforms.uN.value = [22, 32, 44][tier];
+      document.documentElement.dataset.q = tier;
       if (dbg) dbg.dataset.t = tier;
     }
     if (dbg && qN % 20 === 0) dbg.textContent = 'quality ' + ['low', 'medium', 'high'][tier] + ' · ' + Math.round(1000 / Math.max(1, qAvg)) + ' fps · ' + renderer.domElement.width + '×' + renderer.domElement.height;
