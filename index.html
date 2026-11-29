@@ -95,8 +95,10 @@ body.gl .card>.spiral,body.gl .fall{display:none}
 body.gl .word{display:block;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
 .wi{color:var(--peach)}
 .wi svg g{will-change:transform,opacity}
-body.gl .intro>p,body.gl .intro>.hint{animation:rise 1.2s ease-out 3s backwards}
-body.gl .intro>.hint{animation:rise 1.2s ease-out 3.4s backwards,breathe 2.4s ease-in-out 4.6s infinite}
+/* the line under the sign waits for the sign itself, not for the wall clock */
+body.gl:not(.said) .intro>p,body.gl:not(.said) .intro>.hint{visibility:hidden}
+body.gl.said .intro>p{animation:rise 1.2s ease-out backwards}
+body.gl.said .intro>.hint{animation:rise 1.2s ease-out .4s backwards,breathe 2.4s ease-in-out 1.6s infinite}
 .wi svg{display:block;width:calc(var(--u)*12.786);height:auto;filter:drop-shadow(0 0 calc(var(--u)*.3) rgba(255,150,110,.55))}
 body.gl .intro>p{position:absolute;left:0;right:0;top:calc(50% + var(--u)*6.3);text-align:center;padding:0 20px}
 body.gl .shot.on[data-gl=card],body.gl .shot.on[data-gl=soft]{opacity:var(--vis,1)}

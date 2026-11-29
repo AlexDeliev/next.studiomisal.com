@@ -388,7 +388,7 @@ void main(){
   }
   let nextPulse = 3.2, nextFlk = 9, flkW = .5;
   const ease = (t) => t * t * (3 - 2 * t), clamp = (t) => Math.min(1, Math.max(0, t));
-  const col = new THREE.Color(), t0 = performance.now();
+  const col = new THREE.Color(); let t0 = performance.now(), warm = 0, lastNow = 0, said = false;
   let lastKind = '', vsm = 0;
   const coarse = Math.min(innerWidth, innerHeight) < 700 || (matchMedia && matchMedia('(pointer:coarse)').matches);
   const qForce = /[?&]q=([012])/.exec(location.search);
@@ -402,6 +402,9 @@ void main(){
   function frame(now) {
     const k = state.kind;
     if (k === 'off' || document.hidden) { lastKind = k; return; }
+    // the opening runs on a clock that cannot lose its first beat: it starts only after the first frames are really on screen
+    // (shaders compiled, letters built), and a hitch in the first seconds stops the clock instead of skipping the animation
+    if (state.t == null) { if (warm < 3) { warm++; t0 = now; } else if (now - t0 < 4500 && now - lastNow > 100) t0 += now - lastNow - 33; lastNow = now; }
     const t = state.t != null ? state.t : (now - t0) / 1000, p = still ? Math.min(state.p, .0) : state.p;
     if ((state.v || 0) > .01) lastIn = now;
     // nobody is touching it: the camera breathes a little on its own, the current runs, a tube stutters
@@ -426,6 +429,7 @@ void main(){
     if (k === 'intro') {
       // a spark, the line writes itself out of the eye, the gas catches; then the flat sign opens into a well and you go down it
       const tt = still ? 9 : t;
+      if (!said && tt > 3) { said = true; document.body.classList.add('said'); }
       const draw = tt < .4 ? -.3 * (1 - tt / .4) : 1.03 * Math.pow(clamp((tt - .4) / 1.9), 1.35);
       const F = state.F != null ? state.F : still ? 1.03 : Math.min(draw, runF(999, (1 - p) * len, len));
       const on = tt < 2.3 ? .5 : tt < 2.38 ? .16 : tt < 2.5 ? .95 : tt < 2.56 ? .3 : tt < 2.7 ? 1.05 : 1;
