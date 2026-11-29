@@ -110,7 +110,6 @@ body.gl .shot.on[data-gl=card],body.gl .shot.on[data-gl=soft]{opacity:var(--vis,
 .top nav button{display:flex;align-items:center;gap:8px;min-height:44px;opacity:.65;transition:opacity .3s}
 .top nav button:hover,.top nav button.here{opacity:1}
 .top nav button i{width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 10px 1px var(--c)}
-.turn{position:fixed;right:var(--pad);bottom:22px;z-index:20;width:42px;height:42px;filter:drop-shadow(0 0 8px var(--light))}
 .bar{position:fixed;left:0;bottom:0;z-index:20;height:2px;width:100%;transform-origin:left;transform:scaleX(0);background:var(--light);box-shadow:0 0 12px var(--light)}
 .skip{position:absolute;left:-9999px;top:0;background:#EF3038;color:#fff;padding:10px 16px;z-index:100}
 .skip:focus{left:12px;top:12px}
@@ -255,7 +254,7 @@ body.gl .intro>p{color:var(--cream);opacity:calc(.9 - var(--p)*6);font-size:clam
     <button data-go="studio" style="--c:#FFDCAA"><i></i><span>Studio</span></button>
   </nav>
 </header>
-<div class="turn spiral" id="turn" aria-hidden="true"></div>
+
 <div class="bar" id="bar" aria-hidden="true"></div>
 
 <main id="film">
@@ -412,7 +411,7 @@ body.gl .intro>p{color:var(--cream);opacity:calc(.9 - var(--p)*6);font-size:clam
 })();</script><script>
 (function(){
   window.MS=window.MS||{kind:'intro',p:0,color:'#EF3038'};
-  var root=document.documentElement,film=document.getElementById('film'),bar=document.getElementById('bar'),turn=document.getElementById('turn');
+  var root=document.documentElement,film=document.getElementById('film'),bar=document.getElementById('bar');
   var shots=[].slice.call(document.querySelectorAll('.shot')),starts=[],total=0,cur=-1;
   var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var billEl=document.querySelector('.bill');if(billEl&&matchMedia('(hover:hover)').matches)addEventListener('pointermove',function(e){if(!billEl.classList.contains('on'))return;billEl.style.setProperty('--tx',(e.clientX/innerWidth*2-1).toFixed(3));billEl.style.setProperty('--ty',(e.clientY/innerHeight*2-1).toFixed(3));},{passive:true});
@@ -507,7 +506,6 @@ body.gl .intro>p{color:var(--cream);opacity:calc(.9 - var(--p)*6);font-size:clam
     }
     if(s._minis&&s._c!==s._cs){s._cs=s._c;root.style.setProperty('--light',s._c);}
     bar.style.transform='scaleX('+Math.min(1,y/total)+')';
-    if(!still)turn.style.transform='rotate('+(y*1.6)+'deg)';
   }
   var tick=false,ly=scrollY,vt=0;
   addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(function(){MS.v=Math.min(1,Math.abs(scrollY-ly)/innerHeight*16);if(scrollY!==ly)MS.d=scrollY>ly?1:-1;ly=scrollY;clearTimeout(vt);vt=setTimeout(function(){MS.v=0;},90);frame();kick();tick=false;});}},{passive:true});
