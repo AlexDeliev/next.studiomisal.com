@@ -54,6 +54,7 @@ function start() {
         float head=exp(-d*110.)*run, fresh=exp(-d*6.)*run;
         float flow=sin(w*150.-uT*1.4);
         vec3 c=mix(uColor,vec3(1.,.95,.9),.18+head*.7)*uGain*(1.+head*1.1+fresh*.22+flow*.035);
+        c*=mix(.42,1.,smoothstep(.15,2.1,1./gl_FragCoord.w));   // right in front of the lens the tube softens instead of burning the frame white
         c*=1.+uPulseA*exp(-pow((w-uPulse)/.045,2.));                        // current running out along the line, now and then
         c*=1.-uFlkA*smoothstep(.07,.0,abs(w-uFlkW));                     // a tired stretch of tube that stutters
         gl_FragColor=vec4(c,1.); }`
@@ -145,8 +146,8 @@ function start() {
   // the run in and the run out of a shot, in vh of scroll: V the ring at the eye, R the comet's lap of the sign
   function runF(a, z, len) {
     const sc = Math.min(1, len / 110), V = 17 * sc, R = 27 * sc;
-    const f = (x) => x < V ? -.3 * (1 - x / V) : x < V + R ? 1.03 * Math.pow((x - V) / R, 1.35) : 1.03;
-    return Math.min(f(a), f(z));
+    const f = (x, V, R) => x < V ? -.3 * (1 - x / V) : x < V + R ? 1.03 * Math.pow((x - V) / R, 1.35) : 1.03;
+    return Math.min(f(a, V * .4, R * .85), f(z, V, R));   // on the way in the new sign starts writing almost at once: no long dark between two signs
   }
 
   // ---- the wordmark as real objects. Each letter is a thin solid, adrift in the dark with its light off:
@@ -388,7 +389,7 @@ void main(){
   }
   let nextPulse = 3.2, nextFlk = 9, flkW = .5;
   const ease = (t) => t * t * (3 - 2 * t), clamp = (t) => Math.min(1, Math.max(0, t));
-  const col = new THREE.Color(); let t0 = performance.now(), warm = 0, lastNow = 0, said = false;
+  const col = new THREE.Color(); let t0 = performance.now(), warm = 0, lastNow = 0, said = false, tStart = 0, held = 0;
   let lastKind = '', vsm = 0;
   const coarse = Math.min(innerWidth, innerHeight) < 700 || (matchMedia && matchMedia('(pointer:coarse)').matches);
   const qForce = /[?&]q=([012])/.exec(location.search);
@@ -404,7 +405,7 @@ void main(){
     if (k === 'off' || document.hidden) { lastKind = k; return; }
     // the opening runs on a clock that cannot lose its first beat: it starts only after the first frames are really on screen
     // (shaders compiled, letters built), and a hitch in the first seconds stops the clock instead of skipping the animation
-    if (state.t == null) { if (warm < 3) { warm++; t0 = now; } else if (now - t0 < 4500 && now - lastNow > 100) t0 += now - lastNow - 33; lastNow = now; }
+    if (state.t == null) { if (warm < 3) { warm++; t0 = now; tStart = now; } else if (now - tStart < 1600 && held < 1200 && now - lastNow > 100) { const h = Math.min(now - lastNow - 33, 1200 - held); t0 += h; held += h; } lastNow = now; }   // only start-up hitches are absorbed; a device that is simply slow keeps real time
     const t = state.t != null ? state.t : (now - t0) / 1000, p = still ? Math.min(state.p, .0) : state.p;
     if ((state.v || 0) > .01) lastIn = now;
     // nobody is touching it: the camera breathes a little on its own, the current runs, a tube stutters
