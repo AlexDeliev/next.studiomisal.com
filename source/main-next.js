@@ -455,8 +455,7 @@ void main(){
       U.uColor.value.copy(col); U.uSpark.value = k === 'card' ? .55 : .45;
       const lum = col.r * .2126 + col.g * .7152 + col.b * .0722, even = Math.min(1, Math.max(.45, .5 / (lum + .3)));   // pale signs are turned down so the words stay readable
       // the sign is an event, not wallpaper: it is written, then it goes dark behind the words, and it returns only to leave
-      const seen = Math.max(1 - arrive, dive);
-      U.uGain.value = (.62 * (1 - arrive) + dive * .5 + vel * .3 * seen) * even;
+      U.uGain.value = ((k === 'card' ? .34 : .13) * (1 + (1 - arrive) * .9) + dive * .22 + vel * (k === 'card' ? .75 : .4)) * even;   // as on the main site: the sign stays lit behind the words and flares with the scroll
       const depth = (2.2 + p * 2.5) * (.25 + .75 * arrive) + dive * 4;
       U.uDepth.value = depth;
       const still0 = 1 - clamp(gone * 3);
@@ -465,7 +464,7 @@ void main(){
       U.uIris.value = (state.iris || 0) * 2 * Math.tan(THREE.MathUtils.degToRad(20)) * (camera.position.z - WELL(0, depth));
       light(F, depth, col, 1);
       const act = Math.sin(clamp(gone) * 3.14159);
-      dustMat.opacity = .1 + dive * .3 + vel * .2 + gone * .16; bloom.strength = .45 + dive * .25 + vel * .5 + act * .08 + flash * .45; bloom.radius = .35 + act * .1;
+      dustMat.opacity = .2 + dive * .4 + vel * .3 + gone * .2; bloom.strength = .45 + dive * .25 + vel * .5 + act * .08 + flash * .45; bloom.radius = .35 + act * .1;
     } else if (isSmoke) {
       const u = smokeMat.uniforms;
       u.uT.value = still ? 3 : t; u.uAspect.value = W / H; u.uM.value.set(m.x, m.y); u.uCol.value.copy(col);
