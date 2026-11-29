@@ -105,34 +105,6 @@ body.gl .shot.on[data-gl=card],body.gl .shot.on[data-gl=soft]{opacity:var(--vis,
 .top>*{pointer-events:auto}
 .brand{display:flex;align-items:center;gap:12px;padding:6px 0}
 .brand i{width:26px;height:26px}
-/* the corner mark. Four takes on the old site's red label, switched with ?logo=a|b|c|d */
-.brand .lb,.brand .lb span{font:800 15px/1 'Montserrat',sans-serif;letter-spacing:.03em}
-.brand .lb{display:inline-flex;align-items:center;gap:.34em;text-transform:none;white-space:nowrap;color:var(--ink,#FFE9CF)}
-.lb b{display:inline-block;font-weight:inherit;transition:transform .13s ease-in}.lb b.f{transform:rotateX(90deg)}
-.lb .w2{position:relative;display:inline-flex}.lb .bar,.lb .chap{display:none}
-/* a — the label: a solid chip in the colour of the film you are in; it is re-stamped at every film */
-.logo-a .lb,.logo-b .lb{background:var(--light);padding:7px 10px 7px 11px;transition:background-color .5s,color .5s}
-.logo-a .lb.stamp{animation:stamp .5s cubic-bezier(.7,0,.2,1)}
-@keyframes stamp{0%{clip-path:inset(0 100% 0 0)}100%{clip-path:inset(0 0 0 0)}}
-/* b — the letter: only Ъ, the one letter nobody else has; it opens into the name at the start, in the Studio chapter and under the pointer */
-.logo-b .brand .lb{gap:0;padding:6px 9px}
-.logo-b .w1,.logo-b .pre,.logo-b .suf{display:inline-block;max-width:0;opacity:0;overflow:hidden;transition:max-width .55s cubic-bezier(.7,0,.2,1),opacity .35s,margin .55s}
-.logo-b .brand .lb .hinge{font-size:22px;line-height:.9}
-.logo-b.open .w1,.logo-b .brand:hover .w1{max-width:5em;opacity:1;margin-right:.36em}
-.logo-b.open .pre,.logo-b .brand:hover .pre,.logo-b.open .suf,.logo-b .brand:hover .suf{max-width:3em;opacity:1}
-.logo-b.open .brand .lb .hinge,.logo-b .brand:hover .lb .hinge{font-size:15px;line-height:1}
-.logo-b .brand .lb .hinge{transition:font-size .55s cubic-bezier(.7,0,.2,1)}
-/* c — the spine: the name runs up the left edge like the label on a film can, with the chapter you are in */
-.logo-c .top{justify-content:flex-end}
-.logo-c .brand{position:fixed;left:0;top:0;bottom:0;width:30px;padding:0;display:flex;align-items:center;justify-content:center;background:var(--light);transition:background-color .5s}
-.logo-c .brand .lb{writing-mode:vertical-rl;text-orientation:sideways;transform:rotate(180deg);gap:.5em;transition:color .5s}.logo-c .brand .lb,.logo-c .brand .lb span{font-size:13px;letter-spacing:.14em}
-.logo-c .brand .lb .chap{display:inline;font-weight:500;letter-spacing:.3em;text-transform:uppercase;font-size:10.5px;margin-top:1.6em;opacity:.85}
-@media (max-aspect-ratio:1/1){.logo-c .top{justify-content:space-between}.logo-c .brand{position:static;width:auto;padding:6px 0;background:none;display:flex}.logo-c .brand .lb{writing-mode:horizontal-tb;transform:none;background:var(--light);padding:7px 10px 7px 11px;gap:.34em}.logo-c .brand .lb,.logo-c .brand .lb span{font-size:15px;letter-spacing:.03em}.logo-c .brand .lb .chap{display:none}.logo-c .lb.stamp{animation:stamp .5s cubic-bezier(.7,0,.2,1)}}
-/* d — the thought you cannot keep covered: while you scroll a bar hides the word; stop, and it comes back */
-.logo-d .brand .lb{color:#FFE9CF}
-.logo-d .brand .lb .bar{display:block;position:absolute;inset:-4px -6px;width:auto;height:auto;background:var(--light);transform:scaleX(0);transform-origin:right;transition:transform .5s cubic-bezier(.7,0,.2,1) .15s}
-.logo-d.mov .brand .lb .bar{transform:scaleX(1);transform-origin:left;transition:transform .14s linear}
-@media (prefers-reduced-motion:reduce){.lb b,.lb .bar,.logo-b .w1,.logo-b .pre,.logo-b .suf{transition:none}.logo-a .lb.stamp{animation:none}}
 .brand span{font-size:12px;font-weight:500}
 .top nav{display:flex;flex-wrap:wrap;gap:0 22px}
 .top nav button{display:flex;align-items:center;gap:8px;min-height:44px;opacity:.65;transition:opacity .3s}
@@ -274,7 +246,7 @@ body.gl .intro>p{color:var(--cream);opacity:calc(.9 - var(--p)*6);font-size:clam
 <a class="skip" href="#end">Skip to contact</a>
 
 <header class="top">
-  <a class="brand" href="#" data-go="intro" aria-label="Studio Misъl — back to the start"><span class="lb" aria-hidden="true"><span class="w1 fl">STUDIO</span><span class="w2"><span class="pre fl">MIS</span><span class="hinge">Ъ</span><span class="suf fl">L</span><i class="bar"></i></span><span class="chap"></span></span></a>
+  <a class="brand" href="#" data-go="intro" aria-label="Studio Misъl — back to the start"><i class="spiral" aria-hidden="true"></i><span class="caps">Studio Misъl</span></a>
   <nav aria-label="Films">
     <button data-go="addiction" style="--c:#EF3038"><i></i><span>Addiction</span></button>
     <button data-go="mirey" style="--c:#8A4DFF"><i></i><span>Mirey</span></button>
@@ -498,18 +470,6 @@ body.gl .intro>p{color:var(--cream);opacity:calc(.9 - var(--p)*6);font-size:clam
   film.style.height='calc('+total+'vh + 100vh)';
   var navs=[].slice.call(document.querySelectorAll('.top nav button'));
   var marks=navs.map(function(b){return shots.indexOf(document.getElementById(b.dataset.go));});
-  /* corner mark */
-  var lgm=(location.search.match(/[?&]logo=([a-d])/)||[])[1]||'a';root.classList.add('logo-'+lgm);
-  var lb=document.querySelector('.lb'),chap=lb&&lb.querySelector('.chap'),lbG=-2,lbCol='',CY={U:'У',D:'Д',I:'И',S:'С',L:'Л'},lbB=[],lbC=false,lbHover=false;
-  if(lb){[].forEach.call(lb.querySelectorAll('.fl'),function(w){var t=w.textContent;w.textContent='';t.split('').forEach(function(ch){var e=document.createElement('b');e.textContent=ch;e._a=ch;w.appendChild(e);lbB.push(e);});});
-    var br=lb.parentNode;br.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'){lbHover=true;spell();}});br.addEventListener('pointerleave',function(){lbHover=false;spell();});}
-  function spell(){var want=(lbHover&&lgm!=='b')||!!(shots[cur]&&shots[cur].id==='studio');if(!lb||want===lbC)return;lbC=want;var n=0;
-    lbB.forEach(function(e){var to=want?(CY[e._a]||e._a):e._a;if(to===e.textContent)return;var d=(n++)*55;if(still){e.textContent=to;return;}
-      setTimeout(function(){e.classList.add('f');setTimeout(function(){e.textContent=to;e.classList.remove('f');},135);},d);});}
-  function mark(i,s){if(!lb)return;var g=-1;for(var k=0;k<marks.length;k++)if(marks[k]>=0&&i>=marks[k])g=k;
-    var c=(s._c||s.dataset.light||'#EF3038');if(c!==lbCol){lbCol=c;var h=c.replace('#',''),r=parseInt(h.substr(0,2),16),gg=parseInt(h.substr(2,2),16),b=parseInt(h.substr(4,2),16),lum=(r*.2126+gg*.7152+b*.0722)/255;if(lgm!=='d')lb.style.setProperty('--ink',lum>.5?'#12070a':'#FFE9CF');}
-    if(g!==lbG){if(lbG!==-2&&!still){lb.classList.remove('stamp');void lb.offsetWidth;lb.classList.add('stamp');}lbG=g;if(chap)chap.textContent=g<0?'':navs[g].textContent.trim();}
-    root.classList.toggle('open',i===0||s.id==='studio'||s.id==='end');root.classList.toggle('mov',(MS.v||0)>.03);spell();}
   function vh(){return innerHeight/100;}
   var peek=-1,irisEl=document.createElement('div');irisEl.id='iris';document.querySelector('.screen').appendChild(irisEl);
   function frame(){
@@ -546,11 +506,11 @@ body.gl .intro>p{color:var(--cream);opacity:calc(.9 - var(--p)*6);font-size:clam
       navs.forEach(function(b,n){b.classList.toggle('here',n===here);});
     }
     if(s._minis&&s._c!==s._cs){s._cs=s._c;root.style.setProperty('--light',s._c);}
-    bar.style.transform='scaleX('+Math.min(1,y/total)+')';mark(i,s);
+    bar.style.transform='scaleX('+Math.min(1,y/total)+')';
     if(!still)turn.style.transform='rotate('+(y*1.6)+'deg)';
   }
   var tick=false,ly=scrollY,vt=0;
-  addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(function(){MS.v=Math.min(1,Math.abs(scrollY-ly)/innerHeight*16);if(scrollY!==ly)MS.d=scrollY>ly?1:-1;ly=scrollY;clearTimeout(vt);vt=setTimeout(function(){MS.v=0;root.classList.remove('mov');},90);frame();kick();tick=false;});}},{passive:true});
+  addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(function(){MS.v=Math.min(1,Math.abs(scrollY-ly)/innerHeight*16);if(scrollY!==ly)MS.d=scrollY>ly?1:-1;ly=scrollY;clearTimeout(vt);vt=setTimeout(function(){MS.v=0;},90);frame();kick();tick=false;});}},{passive:true});
   addEventListener('resize',frame);frame();kick();
   (mqP.addEventListener?mqP.addEventListener.bind(mqP,'change'):mqP.addListener.bind(mqP))(function(){[].forEach.call(document.querySelectorAll('video[data-src]'),function(v){if(v._ld&&/media\/s-/.test(v.getAttribute('data-src'))){v._ld=0;}});need(cur);frame();});
   var h0=location.hash.slice(1);if(h0){var nb=document.querySelector('.top nav [data-go="'+h0+'"]');if(nb)setTimeout(function(){nb.click();},80);}
