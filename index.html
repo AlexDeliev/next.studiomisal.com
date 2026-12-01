@@ -249,6 +249,17 @@ body.gl .intro>p{color:var(--cream);opacity:calc(.9 - var(--p)*6);font-size:clam
 .wall .pt::before{content:"";position:absolute;left:50%;top:-26px;width:min(34%,160px);height:5px;translate:-50% 0;border-radius:3px;background:#2a2320}
 .wall .pt.lit::before{background:var(--peach);box-shadow:0 0 14px var(--peach),0 0 40px rgba(255,200,140,.6)}
 .wall .pt.lit::after{content:"";position:absolute;inset:-40% -25% 10%;pointer-events:none;background:radial-gradient(ellipse 48% 30% at 50% 30%,rgba(255,214,160,.2),transparent 72%);mix-blend-mode:screen}
+/* legibility floor (2026-12-01): small labels never below 12px / weight 400, long lines get a darker pool over the spiral */
+:root{--muted:#DACBBB}
+.meta,.hint,.kicker{font-size:12px!important;font-weight:400!important}
+.shot .sub .k{font-size:12px;letter-spacing:.3em}
+.shot .sub small,.mirey .sub small,.mirey .sub a{font-size:12px!important;font-weight:400!important;letter-spacing:.22em}
+#tc b,#tc button{font-size:12px}
+.fine{font-size:15px}.bill .fine{color:rgba(255,241,222,.86)}
+.say{font-weight:300;text-shadow:0 1px 2px rgba(0,0,0,.7),0 0 22px rgba(6,3,9,.85)}
+.shot .sub{text-shadow:0 1px 2px #000,0 0 18px rgba(0,0,0,.95)}
+.shot.card[data-gl]:has(.say)::before{background:radial-gradient(ellipse 52% 34% at 50% 50%,rgba(6,3,9,.78),rgba(6,3,9,.5) 55%,transparent 82%)}
+@media (max-aspect-ratio:1/1){.meta,.hint,.kicker{font-size:11.5px!important}.shot .sub .k,.shot .sub small,.mirey .sub small,.mirey .sub a{font-size:11.5px!important}.shot.card[data-gl]:has(.say)::before{background:radial-gradient(ellipse 70% 30% at 50% 50%,rgba(6,3,9,.8),rgba(6,3,9,.5) 60%,transparent 85%)}}
 </style></head>
 <body>
 <a class="skip" href="#end">Skip to contact</a>
@@ -302,11 +313,11 @@ body.gl .intro>p{color:var(--cream);opacity:calc(.9 - var(--p)*6);font-size:clam
     <p class="meta caps">3D animated short · 5 min · 2026</p>
     <button class="btn" data-watch>▶ Watch the film</button>
   </section>
-  <section class="shot" data-len="210" data-light="#EF3038" data-t0="0" data-t1="24.5" data-dip="out"><video class="m" data-scrub data-src="media/s-grass.mp4" poster="media/s-grass.jpg" muted playsinline preload="none" aria-label="She lies in bright green grass as the camera rises away"></video><div class="shade"></div><p class="sub"><span class="k">A visual poem</span>The invisible battles we wage with ourselves.<span class="rot">↻ Turn your phone for the full frame</span></p></section>
-  <section class="shot" data-dip="in" data-len="250" data-light="#EF3038" data-t0="68" data-t1="89"><video class="m" data-scrub data-src="media/s-phone.mp4" poster="media/s-phone.jpg" muted playsinline preload="none" aria-label="A phone throws a blue beam into the red room"></video><div class="shade"></div><p class="sub"><span class="k">Act one</span>Gloomy Sunday</p></section>
-  <section class="shot" data-len="330" data-light="#EF3038"><video class="m" data-scrub data-src="media/s-wall.mp4" poster="media/s-wall.jpg" muted playsinline preload="none" aria-label="The camera drifts through the red room past the paintings on her walls and settles on a framed picture of two girls on the bookshelf"></video><div class="shade"></div><p class="sub"><span class="k">On her walls</span>The paintings in the red room.</p></section>
-  <section class="shot" data-len="340" data-light="#EF3038" data-t0="225" data-t1="250"><video class="m" data-scrub data-src="media/s-wine.mp4" poster="media/s-wine.jpg" muted playsinline preload="none" aria-label="The camera dives into a glass of red wine until the wine becomes a sky full of stars"></video><div class="shade"></div><p class="sub"><span class="k">Act two · Daydream</span>Where everything was formed</p></section>
-  <section class="shot" data-len="200" data-light="#EF3038" data-t0="265" data-t1="273"><video class="m" data-scrub data-src="media/s-pill.mp4" poster="media/s-pill.jpg" muted playsinline preload="none" aria-label="A hand reaches for a glowing capsule"></video><div class="shade"></div><p class="sub">You don’t die when you hit the ground.</p></section>
+  <section class="shot" data-len="120" data-light="#EF3038" data-t0="0" data-t1="16.9" data-dip="out"><video class="m" data-scrub data-to="4.4" data-src="media/s-grass.mp4" poster="media/s-grass.jpg" muted playsinline preload="none" aria-label="She lies in bright green grass as the camera rises away"></video><div class="shade"></div><p class="sub"><span class="k">A visual poem</span>The invisible battles we wage with ourselves.<span class="rot">↻ Turn your phone for the full frame</span></p></section>
+  <section class="shot" data-dip="in" data-len="200" data-light="#EF3038" data-t0="68" data-t1="89"><video class="m" data-scrub data-src="media/s-phone.mp4" poster="media/s-phone.jpg" muted playsinline preload="none" aria-label="A phone throws a blue beam into the red room"></video><div class="shade"></div><p class="sub"><span class="k">Act one</span>Gloomy Sunday</p></section>
+  <section class="shot" data-len="260" data-light="#EF3038"><video class="m" data-scrub data-src="media/s-wall.mp4" poster="media/s-wall.jpg" muted playsinline preload="none" aria-label="The camera drifts through the red room past the paintings on her walls and settles on a framed picture of two girls on the bookshelf"></video><div class="shade"></div><p class="sub"><span class="k">On her walls</span>The paintings in the red room.</p></section>
+  <section class="shot" data-len="250" data-light="#EF3038" data-t0="225" data-t1="243.6"><video class="m" data-scrub data-to="6.6" data-src="media/s-wine.mp4" poster="media/s-wine.jpg" muted playsinline preload="none" aria-label="The camera dives into a glass of red wine until the wine becomes a sky full of stars"></video><div class="shade"></div><p class="sub"><span class="k">Act two · Daydream</span>Where everything was formed</p></section>
+  <section class="shot" data-len="150" data-light="#EF3038" data-t0="267.4" data-t1="273"><video class="m" data-scrub data-from="1.6" data-src="media/s-pill.mp4" poster="media/s-pill.jpg" muted playsinline preload="none" aria-label="A hand reaches for a glowing capsule"></video><div class="shade"></div><p class="sub">You don’t die when you hit the ground.</p></section>
 
   <section class="shot card" data-gl="soft" data-len="90" data-light="#EF3038">
     <p class="kicker caps">Addiction Vol.1 · 5 min 20</p>
@@ -314,7 +325,7 @@ body.gl .intro>p{color:var(--cream);opacity:calc(.9 - var(--p)*6);font-size:clam
     <button class="btn" data-watch>▶ Watch the film</button>
   </section>
   
-  <section class="shot bill" data-dip="out" data-len="300" data-light="#EF3038">
+  <section class="shot bill" data-len="280" data-light="#EF3038">
     <i class="field" aria-hidden="true"></i>
     <svg class="lip" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points=""/></svg>
     <figure class="one" role="img" aria-label="Addiction Vol.1 poster — a woman draped over the rim of a wine glass, an upturned umbrella hanging from her hand. A short film by Alex Deliev and Sevgyul Choban">
@@ -328,7 +339,7 @@ body.gl .intro>p{color:var(--cream);opacity:calc(.9 - var(--p)*6);font-size:clam
       <button class="btn" data-watch>▶ Watch the film</button>
     </div>
   </section>
-  <section class="shot" data-dip="in" data-len="200" data-light="#8A4DFF"><video class="m" data-scrub data-src="media/s-bts.mp4" poster="media/s-bts.jpg" muted playsinline preload="none" aria-label="The room from Addiction Vol.1 as an untextured violet model"></video><div class="shade"></div><p class="sub">Before the light, the red room was violet.<small>Visual development · Addiction Vol.1</small></p></section>
+  <!-- behind-the-scenes shot removed 2026-12-01 (in archive/index-next-before-cut-legibility.html) -->
 
   <!-- MIREY -->
   <section class="shot card" data-gl="card" id="mirey" data-len="110" data-light="#8A4DFF">
@@ -489,7 +500,7 @@ body.gl .intro>p{color:var(--cream);opacity:calc(.9 - var(--p)*6);font-size:clam
     var s=shots[i],p=Math.min(1,Math.max(0,(y-starts[i])/+s.dataset.len));
     s.style.setProperty('--p',p.toFixed(4));
     if(s._dip){var dm=s._dipM,dw=.04,dq=Math.max(dm!=='in'?(p-(1-dw))/dw:0,dm!=='out'?(dw-p)/dw:0);dq=dq<0?0:dq>1?1:dq;s._dip.style.opacity=(dq*dq*(3-2*dq)).toFixed(3);}
-    var sv=s._sv;if(sv){var d=sv.duration;if(d&&isFinite(d)){var f0=+sv.getAttribute('data-from')||0,t=Math.min(d-.03,Math.max(0,f0+p*(d-f0)));sv._want=t;if(!sv.seeking&&Math.abs(sv.currentTime-t)>.012)sv.currentTime=t;}}
+    var sv=s._sv;if(sv){var d=sv.duration;if(d&&isFinite(d)){var f0=+sv.getAttribute('data-from')||0,d1=Math.min(d,+sv.getAttribute('data-to')||d),t=Math.min(d1-.03,Math.max(0,f0+p*(d1-f0)));sv._want=t;if(!sv.seeking&&Math.abs(sv.currentTime-t)>.012)sv.currentTime=t;}}
     if(s._minis){var mn=s._minis.length,seg=Math.min(mn-1,Math.floor(p*mn)),mq=Math.min(1,Math.max(0,p*mn-seg));
       if(seg!==s._seg||i!==cur){s._seg=seg;s._minis.forEach(function(f,k2){f.classList.toggle('lit',k2===seg);});s._c=s._minis[seg].dataset.c;var fc=s._minis[seg].querySelector('figcaption');s._cap.innerHTML='<b>'+fc.firstChild.textContent+'</b><small>'+fc.querySelector('small').textContent+' · '+(seg+1)+' / '+mn+'</small>';}
       s._minis[seg].style.setProperty('--q',mq.toFixed(3));
