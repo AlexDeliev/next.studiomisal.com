@@ -276,11 +276,17 @@ html[data-sh=c] .shot[data-light="#8A4DFF"]{--sh:15,11,3}
 html[data-sh=c] .shot[data-light="#1ABBBC"]{--sh:22,4,10}
 html[data-sh=c] .shot[data-light="#F4A91A"]{--sh:5,8,22}
 html[data-sh=c] .shot[data-light="#FFDCAA"]{--sh:4,10,16}
+html[data-sh=e]{--sh:9,4,6}
+html[data-sh=e] .shot[data-light="#EF3038"]{--sh:3,15,19}
+html[data-sh=e] .shot[data-light="#8A4DFF"]{--sh:13,5,26}
+html[data-sh=e] .shot[data-light="#1ABBBC"]{--sh:22,4,10}
+html[data-sh=e] .shot[data-light="#F4A91A"]{--sh:5,8,22}
+html[data-sh=e] .shot[data-light="#FFDCAA"]{--sh:4,10,16}
 #shpick{position:fixed;left:12px;bottom:12px;z-index:60;display:flex;gap:4px;font:500 11px/1 Montserrat,sans-serif;letter-spacing:.1em}
 #shpick button{all:unset;cursor:pointer;padding:7px 9px;border:1px solid rgba(255,241,222,.25);color:rgba(255,241,222,.7);background:rgba(10,6,8,.6);backdrop-filter:blur(6px)}
 #shpick button[aria-pressed=true]{color:#fff;border-color:#fff}
-</style><script>(function(){var q=(location.search.match(/[?&]sh=([0abcd])/)||[])[1];var v=q||(function(){try{return localStorage.getItem('sh')}catch(e){}})()||'b';document.documentElement.dataset.sh=v;
-addEventListener('DOMContentLoaded',function(){var d=document.createElement('div');d.id='shpick';['0','a','b','c','d'].forEach(function(k){var b=document.createElement('button');b.textContent=k==='0'?'BLACK':k.toUpperCase();b.setAttribute('aria-pressed',k===v);b.onclick=function(){v=k;document.documentElement.dataset.sh=k;try{localStorage.setItem('sh',k)}catch(e){};[].forEach.call(d.children,function(x){x.setAttribute('aria-pressed',x===b)})};d.appendChild(b)});var sp=document.createElement('span');sp.textContent='LOGO';sp.style.cssText='align-self:center;margin:0 4px 0 12px;color:rgba(255,241,222,.6)';d.appendChild(sp);var pl=(location.search.match(/[?&]pl=([0-3])/)||[])[1]||(function(){try{return localStorage.getItem('pl')}catch(e){}})()||'2';['0','1','2','3'].forEach(function(k){var x=document.createElement('button');x.textContent=k;x.setAttribute('aria-pressed',k===pl);x.onclick=function(){try{localStorage.setItem('pl',k)}catch(e){};location.href=location.pathname+'?pl='+k+'&sh='+v};d.appendChild(x)});document.body.appendChild(d)})})();</script>
+</style><script>(function(){var q=(location.search.match(/[?&]sh=([0abcde])/)||[])[1];var v=q||(function(){try{return localStorage.getItem('sh')}catch(e){}})()||'b';document.documentElement.dataset.sh=v;
+addEventListener('DOMContentLoaded',function(){var d=document.createElement('div');d.id='shpick';['0','a','b','c','d','e'].forEach(function(k){var b=document.createElement('button');b.textContent=k==='0'?'BLACK':k==='e'?'C+':k.toUpperCase();b.setAttribute('aria-pressed',k===v);b.onclick=function(){v=k;document.documentElement.dataset.sh=k;try{localStorage.setItem('sh',k)}catch(e){};[].forEach.call(d.children,function(x){x.setAttribute('aria-pressed',x===b)})};d.appendChild(b)});document.body.appendChild(d)})})();</script>
 </head>
 <body>
 <a class="skip" href="#end">Skip to contact</a>
