@@ -158,7 +158,8 @@ function start() {
     const data = new SVGLoader().parse(new XMLSerializer().serializeToString(wsvg).replace(/currentColor/g, '#ffffff'));
     const LT = [], PEACH = new THREE.Color('#FFDCAA');
     const PL = (() => { const q = (location.search.match(/[?&]pl=([0-3])/) || [])[1] || (() => { try { return localStorage.getItem('pl'); } catch (e) { return null; } })() || '2';
-      return { k: +q, w: q === '3' ? .1 : .24, blur: q === '0' || q === '1' ? .028 : .05, f: [0, .16, .4, .4][+q], o: [.96, .96, .9, .9][+q] }; })();
+      // same plate as before (shape, edge, density); only its colour changes: 0 near-black, 1-3 the spiral's own colour, darker to lighter
+      return { k: +q, w: .24, blur: .028, f: [0, .006, .014, .028][+q], o: .96 }; })();
     window.MSPL = PL;
     const lv = `varying vec3 vN; varying vec3 vW; varying float vCap; varying vec2 vUv;
       void main(){ vUv=uv; vCap=abs(normal.z); vN=normalize(mat3(modelMatrix)*normal); vec4 w=modelMatrix*vec4(position,1.); vW=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }`;
