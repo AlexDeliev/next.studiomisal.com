@@ -25,7 +25,7 @@ function start() {
   // until (or unless) the letters exist as objects, the flat wordmark simply comes up and goes
   let letters = (a, x) => { if (wordEl) wordEl.style.opacity = (sm(a * 1.4 - .4) * (1 - sm(x / .2))).toFixed(3); };
 
-  const NIGHT = new THREE.Color('#070405');
+  const NIGHT = new THREE.Color((getComputedStyle(document.documentElement).getPropertyValue('--night') || '#080714').trim());   // the page's night, one source
   const scene = new THREE.Scene();
   scene.background = NIGHT.clone();
   const camera = new THREE.PerspectiveCamera(40, 1, 0.05, 80);

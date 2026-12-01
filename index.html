@@ -6,7 +6,7 @@
 <title>Studio Misъl — films about what happens inside your head</title>
 <meta name="description" content="Studio Misъl is an independent animation studio of two, from Bulgaria. Neon-noir films about what happens inside your head.">
 <link rel="icon" type="image/png" href="media/fav.png">
-<meta name="theme-color" content="#070405">
+<meta name="theme-color" content="#080714">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Studio Misъl">
 <meta property="og:title" content="Studio Misъl — films about what happens inside your head">
@@ -23,7 +23,7 @@
 </style>
 <style>
 @property --light{syntax:'<color>';inherits:true;initial-value:#EF3038}
-:root{--night:#070405;--peach:#FFDCAA;--cream:#FFF1DE;--muted:#C9B8A8;--light:#EF3038;--pad:clamp(18px,3vw,44px);transition:--light 1s ease}
+:root{--night:#080714;--peach:#FFDCAA;--cream:#FFF1DE;--muted:#C9B8A8;--light:#EF3038;--pad:clamp(18px,3vw,44px);transition:--light 1s ease}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--night)}
 body{color:var(--peach);font-family:'Montserrat',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
@@ -53,7 +53,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .shot.on h2{animation:track 1.6s cubic-bezier(.2,.7,.2,1) backwards}
 @keyframes track{from{letter-spacing:.6em;opacity:0;filter:blur(8px)}to{letter-spacing:.12em;opacity:1;filter:none}}
 /* a soft pool of dark behind the words: the sign keeps burning around them, the small lines stay readable */
-.shot.card[data-gl]:not(.minis):not(.wip){isolation:isolate}.shot.card[data-gl]:not(.minis):not(.wip)::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 40% 27% at 50% 52%,rgba(6,3,9,.55),rgba(6,3,9,.3) 55%,transparent 78%)}
+.shot.card[data-gl]:not(.minis):not(.wip){isolation:isolate}.shot.card[data-gl]:not(.minis):not(.wip)::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 40% 27% at 50% 52%,rgba(var(--sh),.55),rgba(var(--sh),.3) 55%,transparent 78%)}
 .card h2 .script{display:inline-block;font-size:.4em;margin-left:.15em;text-shadow:none}
 .meta{margin:0;font-size:11px;letter-spacing:.26em;color:var(--muted)}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 26px;border:1px solid var(--light);color:var(--cream);font-size:13px;font-weight:500;letter-spacing:.08em;transition:box-shadow .3s,background .3s}
@@ -256,37 +256,13 @@ body.gl .intro>p{color:var(--cream);opacity:calc(.9 - var(--p)*6);font-size:clam
 .shot .sub small,.mirey .sub small,.mirey .sub a{font-size:12px!important;font-weight:400!important;letter-spacing:.22em}
 #tc b,#tc button{font-size:12px}
 .fine{font-size:15px}.bill .fine{color:rgba(255,241,222,.86)}
-.say{font-weight:300;text-shadow:0 1px 2px rgba(var(--sh),.7),0 0 22px rgba(6,3,9,.85)}
+.say{font-weight:300;text-shadow:0 1px 2px rgba(var(--sh),.7),0 0 22px rgba(var(--sh),.85)}
 .shot .sub{text-shadow:0 1px 2px rgb(var(--sh)),0 0 18px rgba(var(--sh),.95)}
-.shot.card[data-gl]:has(.say)::before{background:radial-gradient(ellipse 52% 34% at 50% 50%,rgba(6,3,9,.78),rgba(6,3,9,.5) 55%,transparent 82%)}
-@media (max-aspect-ratio:1/1){.meta,.hint,.kicker{font-size:11.5px!important}.shot .sub .k,.shot .sub small,.mirey .sub small,.mirey .sub a{font-size:11.5px!important}.shot.card[data-gl]:has(.say)::before{background:radial-gradient(ellipse 70% 30% at 50% 50%,rgba(6,3,9,.8),rgba(6,3,9,.5) 60%,transparent 85%)}}
-/* shadow colour trial (next only): ?sh=0 original pure black · a warm night · b each film's own dark · c split-tone · d ink */
-:root{--sh:0,0,0}
-html[data-sh=a]{--sh:9,4,6}
-html[data-sh=d]{--sh:8,7,20}
-html[data-sh=b],html[data-sh=c]{--sh:9,4,6}
-html[data-sh=b] .shot[data-light="#EF3038"]{--sh:24,3,9}
-html[data-sh=b] .shot[data-light="#8A4DFF"]{--sh:13,5,26}
-html[data-sh=b] .shot[data-light="#1ABBBC"]{--sh:2,15,18}
-html[data-sh=b] .shot[data-light="#F4A91A"]{--sh:20,11,3}
-html[data-sh=b] .shot[data-light="#FFDCAA"]{--sh:16,9,7}
-html[data-sh=b] .shot:has(video[data-src*="s-grass"]){--sh:4,14,6}
-html[data-sh=c] .shot[data-light="#EF3038"]{--sh:3,15,19}
-html[data-sh=c] .shot[data-light="#8A4DFF"]{--sh:15,11,3}
-html[data-sh=c] .shot[data-light="#1ABBBC"]{--sh:22,4,10}
-html[data-sh=c] .shot[data-light="#F4A91A"]{--sh:5,8,22}
-html[data-sh=c] .shot[data-light="#FFDCAA"]{--sh:4,10,16}
-html[data-sh=e]{--sh:9,4,6}
-html[data-sh=e] .shot[data-light="#EF3038"]{--sh:3,15,19}
-html[data-sh=e] .shot[data-light="#8A4DFF"]{--sh:13,5,26}
-html[data-sh=e] .shot[data-light="#1ABBBC"]{--sh:22,4,10}
-html[data-sh=e] .shot[data-light="#F4A91A"]{--sh:5,8,22}
-html[data-sh=e] .shot[data-light="#FFDCAA"]{--sh:4,10,16}
-#shpick{position:fixed;left:12px;bottom:12px;z-index:60;display:flex;gap:4px;font:500 11px/1 Montserrat,sans-serif;letter-spacing:.1em}
-#shpick button{all:unset;cursor:pointer;padding:7px 9px;border:1px solid rgba(255,241,222,.25);color:rgba(255,241,222,.7);background:rgba(10,6,8,.6);backdrop-filter:blur(6px)}
-#shpick button[aria-pressed=true]{color:#fff;border-color:#fff}
-</style><script>(function(){var q=(location.search.match(/[?&]sh=([0abcde])/)||[])[1];var v=q||(function(){try{return localStorage.getItem('sh')}catch(e){}})()||'b';document.documentElement.dataset.sh=v;
-addEventListener('DOMContentLoaded',function(){var d=document.createElement('div');d.id='shpick';['0','a','b','c','d','e'].forEach(function(k){var b=document.createElement('button');b.textContent=k==='0'?'BLACK':k==='e'?'C+':k.toUpperCase();b.setAttribute('aria-pressed',k===v);b.onclick=function(){v=k;document.documentElement.dataset.sh=k;try{localStorage.setItem('sh',k)}catch(e){};[].forEach.call(d.children,function(x){x.setAttribute('aria-pressed',x===b)})};d.appendChild(b)});document.body.appendChild(d)})})();</script>
+.shot.card[data-gl]:has(.say)::before{background:radial-gradient(ellipse 52% 34% at 50% 50%,rgba(var(--sh),.78),rgba(var(--sh),.5) 55%,transparent 82%)}
+@media (max-aspect-ratio:1/1){.meta,.hint,.kicker{font-size:11.5px!important}.shot .sub .k,.shot .sub small,.mirey .sub small,.mirey .sub a{font-size:11.5px!important}.shot.card[data-gl]:has(.say)::before{background:radial-gradient(ellipse 70% 30% at 50% 50%,rgba(var(--sh),.8),rgba(var(--sh),.5) 60%,transparent 85%)}}
+/* one night for the whole site (2026-12-02): shadows, vignettes, dips and the base are the same ink, so the dark sits between all the films' colours */
+:root{--sh:8,7,20}
+</style>
 </head>
 <body>
 <a class="skip" href="#end">Skip to contact</a>
