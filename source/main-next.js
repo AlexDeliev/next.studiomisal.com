@@ -510,9 +510,13 @@ void main(){
       document.documentElement.dataset.q = tier;
       if (dbg) dbg.dataset.t = tier;
     }
-    if (dbg && qN % 20 === 0) dbg.textContent = 'v4 · quality ' + ['low', 'medium', 'high'][tier] + ' · dpr ' + (devicePixelRatio || 1) + ' · pr ' + renderer.getPixelRatio().toFixed(2) + ' · ' + Math.round(1000 / Math.max(1, qAvg)) + ' fps · ' + renderer.domElement.width + '×' + renderer.domElement.height;
+    if (dbg && qN % 20 === 0) dbg.textContent = 'v5 · quality ' + ['low', 'medium', 'high'][tier] + ' · dpr ' + (devicePixelRatio || 1) + ' · pr ' + renderer.getPixelRatio().toFixed(2) + ' · ' + Math.round(1000 / Math.max(1, qAvg)) + ' fps · ' + renderer.domElement.width + '×' + renderer.domElement.height;
     // the night warms a few steps under the red spirals (intro, Addiction, the end), so the red glow stays red and does not turn pink on the ink
     col.getHSL(HSL); scene.background.copy(NIGHT).lerp(WARM_NIGHT, clamp(1 - Math.min(HSL.h, 1 - HSL.h) / .06) * clamp(HSL.s * 1.2)); lastKind = k;
+    { const D = window.MSDBG; if (D) {   // live layer switches for finding a device-only artifact (?dbg)
+      tubeMat.visible = !D.tube; hazeMat.visible = !D.haze; headMat.visible = !D.head; dustMat.visible = !D.dust; swMat.visible = !D.spark;
+      if (D.bloom) bloom.enabled = false; clean.enabled = !D.clean; renderer.domElement.style.visibility = D.gl ? 'hidden' : '';
+      if (D.clear) { scene.background.setRGB(0, 0, 0); } } }
     composer.render();
   }
   requestAnimationFrame(tick);
