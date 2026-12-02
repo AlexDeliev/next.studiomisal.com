@@ -554,9 +554,6 @@ body.gl .intro>p{color:var(--cream);opacity:calc(.9 - var(--p)*6);font-size:clam
   document.getElementById('year').textContent=new Date().getFullYear();
 })();
 </script>
-<script>if(/[?&]dbg/.test(location.search)){window.MSDBG={};addEventListener('DOMContentLoaded',function(){
-var st=document.createElement('style');st.textContent='#dbgp{position:fixed;left:6px;right:6px;bottom:44px;z-index:99;display:flex;flex-wrap:wrap;gap:5px}#dbgp button{all:unset;font:600 12px/1 monospace;padding:9px 10px;border:1px solid #9f9;color:#9f9;background:rgba(0,0,0,.7)}#dbgp button.off{color:#f77;border-color:#f77;text-decoration:line-through}html.nocss .shade,html.nocss .shot::before,html.nocss .shot::after{display:none!important}html.nocss #grain{display:none!important}';document.head.appendChild(st);
-var d=document.createElement('div');d.id='dbgp';[['gl','WebGL'],['tube','tube'],['haze','haze'],['head','head'],['dust','dust'],['spark','sparks'],['bloom','bloom'],['clean','clean'],['clear','black bg'],['css','CSS layers']].forEach(function(k){var b=document.createElement('button');b.textContent=k[1];b.onclick=function(){var on=!b.classList.contains('off');b.classList.toggle('off',on);if(k[0]==='css')document.documentElement.classList.toggle('nocss',on);else MSDBG[k[0]]=on;};d.appendChild(b)});document.body.appendChild(d)})}</script>
 <script src="js/app.js?v=20261202e" defer></script>
 </body>
 </html>
