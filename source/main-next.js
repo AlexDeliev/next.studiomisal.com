@@ -108,12 +108,13 @@ function start() {
         vA=al*uSpark*mix(.3,1.,smoothstep(.7,3.2,-mv.z)); vHot=hot;   // sparks close to the lens are thinned out, or they burn the frame
         gl_PointSize=min(uPx*1.6,uPx*(.4+1.7*aS.w*aS.w*aS.w)*(1.+hot*.5)/max(.6,-mv.z));
         gl_Position=projectionMatrix*mv;
-        if(vA<.004){ gl_Position=vec4(2.,2.,2.,1.); gl_PointSize=0.; } }`,
+        if(!(vA>=.004) || !(vA<1e4) || !(hot>=0.)){ gl_Position=vec4(2.,2.,2.,1.); gl_PointSize=0.; vA=0.; } }`,
     fragmentShader: `uniform vec3 uColor; varying float vA; varying float vHot;
       void main(){ float d=length(gl_PointCoord-.5); float g=(1.-smoothstep(.0,.5,d)); g*=g;
-        gl_FragColor=vec4(mix(uColor,vec3(1.,.9,.8),.22+vHot*.45)*(.85+vHot*.45),g*vA); }`
+        float a=g*vA, h=clamp(vHot,0.,1.); if(!(a>0.)) discard;   // NaN-safe (some phone GPUs): a bad spark is dropped, never drawn as a black dot
+        gl_FragColor=vec4(mix(uColor,vec3(1.,.9,.8),.22+h*.45)*(.85+h*.45),min(a,1.)); }`
   });
-  const swarm = new THREE.Points(swGeo, swMat); swarm.frustumCulled = false; spiral.add(swarm);
+  const swarm = new THREE.Points(swGeo, swMat); swarm.frustumCulled = false; spiral.add(swarm); if (/[?&]nospark/.test(location.search)) swMat.visible = false;
 
   // ---- the head of the comet: a hot point with a lens streak
   const hc = document.createElement('canvas'); hc.width = 512; hc.height = 128;
@@ -496,11 +497,11 @@ void main(){
       const base = isSmoke ? [.7, .85, 1][tier] : [1, 1.35, 1.75][tier];
       // a phone screen is small, so it can afford its own sharpness: a pixel budget per tier instead of a flat ratio (about 2x on a phone at tier 1)
       const pr = Math.min(devicePixelRatio || 1, coarse && !isSmoke ? Math.max(base, Math.sqrt([.75e6, 1.3e6, 2e6][tier] / (W * H))) : base); renderer.setPixelRatio(pr); composer.setPixelRatio(pr); composer.setSize(W, H);
-      swGeo.setDrawRange(0, Math.floor(SN * [.3, .6, 1][tier])); bloom.enabled = tier > 0 || !isSmoke; smokeMat.uniforms.uN.value = [22, 32, 44][tier];
+      swGeo.setDrawRange(0, Math.floor(SN * [.3, .6, 1][tier])); bloom.enabled = (tier > 0 || !isSmoke) && !/[?&]nobloom/.test(location.search); smokeMat.uniforms.uN.value = [22, 32, 44][tier];
       document.documentElement.dataset.q = tier;
       if (dbg) dbg.dataset.t = tier;
     }
-    if (dbg && qN % 20 === 0) dbg.textContent = 'v2 · quality ' + ['low', 'medium', 'high'][tier] + ' · dpr ' + (devicePixelRatio || 1) + ' · pr ' + renderer.getPixelRatio().toFixed(2) + ' · ' + Math.round(1000 / Math.max(1, qAvg)) + ' fps · ' + renderer.domElement.width + '×' + renderer.domElement.height;
+    if (dbg && qN % 20 === 0) dbg.textContent = 'v3 · quality ' + ['low', 'medium', 'high'][tier] + ' · dpr ' + (devicePixelRatio || 1) + ' · pr ' + renderer.getPixelRatio().toFixed(2) + ' · ' + Math.round(1000 / Math.max(1, qAvg)) + ' fps · ' + renderer.domElement.width + '×' + renderer.domElement.height;
     // the night warms a few steps under the red spirals (intro, Addiction, the end), so the red glow stays red and does not turn pink on the ink
     col.getHSL(HSL); scene.background.copy(NIGHT).lerp(WARM_NIGHT, clamp(1 - Math.min(HSL.h, 1 - HSL.h) / .06) * clamp(HSL.s * 1.2)); lastKind = k;
     composer.render();
