@@ -500,7 +500,7 @@ void main(){
       document.documentElement.dataset.q = tier;
       if (dbg) dbg.dataset.t = tier;
     }
-    if (dbg && qN % 20 === 0) dbg.textContent = 'quality ' + ['low', 'medium', 'high'][tier] + ' · ' + Math.round(1000 / Math.max(1, qAvg)) + ' fps · ' + renderer.domElement.width + '×' + renderer.domElement.height;
+    if (dbg && qN % 20 === 0) dbg.textContent = 'v2 · quality ' + ['low', 'medium', 'high'][tier] + ' · dpr ' + (devicePixelRatio || 1) + ' · pr ' + renderer.getPixelRatio().toFixed(2) + ' · ' + Math.round(1000 / Math.max(1, qAvg)) + ' fps · ' + renderer.domElement.width + '×' + renderer.domElement.height;
     // the night warms a few steps under the red spirals (intro, Addiction, the end), so the red glow stays red and does not turn pink on the ink
     col.getHSL(HSL); scene.background.copy(NIGHT).lerp(WARM_NIGHT, clamp(1 - Math.min(HSL.h, 1 - HSL.h) / .06) * clamp(HSL.s * 1.2)); lastKind = k;
     composer.render();
