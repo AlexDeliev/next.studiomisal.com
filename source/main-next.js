@@ -268,8 +268,17 @@ function start() {
   const dustGeo = new THREE.BufferGeometry(); dustGeo.setAttribute('position', new THREE.BufferAttribute(dpos, 3));
   const dc = document.createElement('canvas'); dc.width = dc.height = 64;
   { const g = dc.getContext('2d'), rg = g.createRadialGradient(32, 32, 0, 32, 32, 32); rg.addColorStop(0, 'rgba(255,255,255,1)'); rg.addColorStop(.3, 'rgba(255,255,255,.55)'); rg.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = rg; g.fillRect(0, 0, 64, 64); }
-  const dustMat = new THREE.PointsMaterial({ color: '#FFDCAA', size: 0.034, map: new THREE.CanvasTexture(dc), transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending });
+  // the dust is drawn by its own small shader (same look as three's points: size 0.034 with perspective, the same soft falloff),
+  // because on iPhones the stock textured points came out as dark blots; every value here is checked so a bad one is dropped, never drawn dark
+  const dustU = { uPx: U.uPx, uOp: { value: 0 }, uCol: { value: new THREE.Color('#FFDCAA') } };
+  const dustMat = new THREE.ShaderMaterial({ uniforms: dustU, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    vertexShader: `uniform float uPx; void main(){ vec4 mv=modelViewMatrix*vec4(position,1.); gl_Position=projectionMatrix*mv;
+      float z=-mv.z; gl_PointSize=clamp(.034*(uPx/.021)/max(z,.05),0.,256.);
+      if(!(z>.05)){ gl_Position=vec4(2.,2.,2.,1.); gl_PointSize=0.; } }`,
+    fragmentShader: `uniform float uOp; uniform vec3 uCol; void main(){ float r=length(gl_PointCoord-.5)*2.;
+      float a=r<.3?mix(1.,.55,r/.3):mix(.55,0.,clamp((r-.3)/.7,0.,1.)); a*=uOp; if(!(a>0.)) discard; gl_FragColor=vec4(uCol,min(a,1.)); }` });
   const dust = new THREE.Points(dustGeo, dustMat); scene.add(dust); if (/[?&]nodust/.test(location.search)) dustMat.visible = false;
+  dust.onBeforeRender = () => { dustU.uOp.value = dustMat.opacity; };
 
   // ---- the smoke: panic, standing. A volume marched per pixel, lit from behind.
   const smokeMat = new THREE.ShaderMaterial({
@@ -501,7 +510,7 @@ void main(){
       document.documentElement.dataset.q = tier;
       if (dbg) dbg.dataset.t = tier;
     }
-    if (dbg && qN % 20 === 0) dbg.textContent = 'v3 · quality ' + ['low', 'medium', 'high'][tier] + ' · dpr ' + (devicePixelRatio || 1) + ' · pr ' + renderer.getPixelRatio().toFixed(2) + ' · ' + Math.round(1000 / Math.max(1, qAvg)) + ' fps · ' + renderer.domElement.width + '×' + renderer.domElement.height;
+    if (dbg && qN % 20 === 0) dbg.textContent = 'v4 · quality ' + ['low', 'medium', 'high'][tier] + ' · dpr ' + (devicePixelRatio || 1) + ' · pr ' + renderer.getPixelRatio().toFixed(2) + ' · ' + Math.round(1000 / Math.max(1, qAvg)) + ' fps · ' + renderer.domElement.width + '×' + renderer.domElement.height;
     // the night warms a few steps under the red spirals (intro, Addiction, the end), so the red glow stays red and does not turn pink on the ink
     col.getHSL(HSL); scene.background.copy(NIGHT).lerp(WARM_NIGHT, clamp(1 - Math.min(HSL.h, 1 - HSL.h) / .06) * clamp(HSL.s * 1.2)); lastKind = k;
     composer.render();
