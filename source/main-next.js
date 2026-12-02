@@ -126,9 +126,15 @@ function start() {
   const headMat = new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(hc), color: '#EF3038', transparent: true, opacity: 0, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending });
   const head = new THREE.Sprite(headMat); head.renderOrder = 5; spiral.add(head);
   const hp = new THREE.Vector3(), hw = new THREE.Vector3(), hcol = new THREE.Color();
-  const zc = document.createElement('canvas'); zc.width = zc.height = 256;
-  { const g = zc.getContext('2d'), rg = g.createRadialGradient(128, 128, 0, 128, 128, 128); rg.addColorStop(0, 'rgba(255,255,255,.9)'); rg.addColorStop(.18, 'rgba(255,255,255,.5)'); rg.addColorStop(.42, 'rgba(255,255,255,.16)'); rg.addColorStop(.66, 'rgba(255,255,255,.035)'); rg.addColorStop(.86, 'rgba(255,255,255,0)'); g.fillStyle = rg; g.fillRect(0, 0, 256, 256); }
-  const hazeMat = new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(zc), color: '#EF3038', transparent: true, opacity: 0, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending });
+  // the haze's soft disc is computed here, not drawn by the browser: Safari dithers canvas gradients with coloured noise, and magnified
+  // across the screen that noise showed up as dark violet and green blots on iPhones. Same profile as before (stops .9 / .5 / .16 / .035 / 0).
+  const zc = (() => { const N = 256, d = new Uint8Array(N * N * 4), st = [[0, .9], [.18, .5], [.42, .16], [.66, .035], [.86, 0]];
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+      const r = Math.hypot(x + .5 - N / 2, y + .5 - N / 2) / (N / 2); let a = 0;
+      for (let k = 0; k < st.length - 1; k++) if (r >= st[k][0] && r < st[k + 1][0]) { a = st[k][1] + (st[k + 1][1] - st[k][1]) * (r - st[k][0]) / (st[k + 1][0] - st[k][0]); break; }
+      const o = (y * N + x) * 4; d[o] = d[o + 1] = d[o + 2] = 255; d[o + 3] = Math.round(a * 255); }
+    const t = new THREE.DataTexture(d, N, N); t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.needsUpdate = true; return t; })();
+  const hazeMat = new THREE.SpriteMaterial({ map: zc, color: '#EF3038', transparent: true, opacity: 0, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending });
   const haze = new THREE.Sprite(hazeMat); haze.renderOrder = -1; haze.scale.set(7.4, 7.4, 1); spiral.add(haze);
   let flash = 0;
   const WELL = (r, depth) => -depth * Math.pow(Math.max(0, 1.02 - r), 1.35);
@@ -510,7 +516,7 @@ void main(){
       document.documentElement.dataset.q = tier;
       if (dbg) dbg.dataset.t = tier;
     }
-    if (dbg && qN % 20 === 0) dbg.textContent = 'v5 · quality ' + ['low', 'medium', 'high'][tier] + ' · dpr ' + (devicePixelRatio || 1) + ' · pr ' + renderer.getPixelRatio().toFixed(2) + ' · ' + Math.round(1000 / Math.max(1, qAvg)) + ' fps · ' + renderer.domElement.width + '×' + renderer.domElement.height;
+    if (dbg && qN % 20 === 0) dbg.textContent = 'v6 · quality ' + ['low', 'medium', 'high'][tier] + ' · dpr ' + (devicePixelRatio || 1) + ' · pr ' + renderer.getPixelRatio().toFixed(2) + ' · ' + Math.round(1000 / Math.max(1, qAvg)) + ' fps · ' + renderer.domElement.width + '×' + renderer.domElement.height;
     // the night warms a few steps under the red spirals (intro, Addiction, the end), so the red glow stays red and does not turn pink on the ink
     col.getHSL(HSL); scene.background.copy(NIGHT).lerp(WARM_NIGHT, clamp(1 - Math.min(HSL.h, 1 - HSL.h) / .06) * clamp(HSL.s * 1.2)); lastKind = k;
     { const D = window.MSDBG; if (D) {   // live layer switches for finding a device-only artifact (?dbg)
