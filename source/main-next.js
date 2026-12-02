@@ -4,6 +4,7 @@ import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 import SP from './spiral.json';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
+import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
 import { SVGLoader } from 'three/examples/jsm/loaders/SVGLoader.js';
 
 // The inline page script publishes what the screen is showing: {kind, p, color}
@@ -57,7 +58,7 @@ function start() {
         vec3 c=mix(uColor,vec3(1.,.95,.9),.18+head*.7)*uGain*(1.+head*1.1+fresh*.22+flow*.035);
         c*=mix(.42,1.,smoothstep(.15,2.1,1./gl_FragCoord.w));   // right in front of the lens the tube softens instead of burning the frame white
         c*=1.+uPulseA*exp(-pow((w-uPulse)/.045,2.));                        // current running out along the line, now and then
-        c*=1.-uFlkA*smoothstep(.07,.0,abs(w-uFlkW));                     // a tired stretch of tube that stutters
+        c*=1.-uFlkA*(1.-smoothstep(.0,.07,abs(w-uFlkW)));                     // a tired stretch of tube that stutters
         gl_FragColor=vec4(c,1.); }`
   });
   const spiral = new THREE.Mesh(new THREE.TubeGeometry(curve, 1500, SP.tube, 10, false), tubeMat);
@@ -109,7 +110,7 @@ function start() {
         gl_Position=projectionMatrix*mv;
         if(vA<.004){ gl_Position=vec4(2.,2.,2.,1.); gl_PointSize=0.; } }`,
     fragmentShader: `uniform vec3 uColor; varying float vA; varying float vHot;
-      void main(){ float d=length(gl_PointCoord-.5); float g=smoothstep(.5,.0,d); g*=g;
+      void main(){ float d=length(gl_PointCoord-.5); float g=(1.-smoothstep(.0,.5,d)); g*=g;
         gl_FragColor=vec4(mix(uColor,vec3(1.,.9,.8),.22+vHot*.45)*(.85+vHot*.45),g*vA); }`
   });
   const swarm = new THREE.Points(swGeo, swMat); swarm.frustumCulled = false; spiral.add(swarm);
@@ -267,7 +268,7 @@ function start() {
   const dc = document.createElement('canvas'); dc.width = dc.height = 64;
   { const g = dc.getContext('2d'), rg = g.createRadialGradient(32, 32, 0, 32, 32, 32); rg.addColorStop(0, 'rgba(255,255,255,1)'); rg.addColorStop(.3, 'rgba(255,255,255,.55)'); rg.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = rg; g.fillRect(0, 0, 64, 64); }
   const dustMat = new THREE.PointsMaterial({ color: '#FFDCAA', size: 0.034, map: new THREE.CanvasTexture(dc), transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending });
-  const dust = new THREE.Points(dustGeo, dustMat); scene.add(dust);
+  const dust = new THREE.Points(dustGeo, dustMat); scene.add(dust); if (/[?&]nodust/.test(location.search)) dustMat.visible = false;
 
   // ---- the smoke: panic, standing. A volume marched per pixel, lit from behind.
   const smokeMat = new THREE.ShaderMaterial({
@@ -305,9 +306,9 @@ float dens(vec3 p){
  float c=cos(a),s=sin(a); vec3 w=p; w.xz=mat2(c,-s,s,c)*w.xz;
  float n=fbm(w*vec3(2.4,1.6,2.4)+vec3(0.,-uT*.55,0.));
  float d=shape(p)+(n-.5)*(.34+.3*h)*mix(1.,.6,smoothstep(.4,.7,p.y));
- float body=smoothstep(.12,-.16,d);
+ float body=(1.-smoothstep(-.16,.12,d));
  float n2=fbm(w*vec3(3.5,1.1,3.5)+vec3(4.,-uT*.9,2.));
- float col=smoothstep(.55,0.,length(p.xz)/(.5-.12*h))*smoothstep(1.75,.9,p.y)*smoothstep(-.2,.8,p.y);
+ float col=(1.-smoothstep(0.,.55,length(p.xz)/(.5-.12*h)))*(1.-smoothstep(.9,1.75,p.y))*smoothstep(-.2,.8,p.y);
  float wisp=smoothstep(.56,.8,n2)*col*.7;
  float dd=clamp(body*(.55+n*.9)+wisp,0.,1.)*smoothstep(-1.46,-1.3,p.y);
  vec4 fc=face(p);
@@ -333,11 +334,11 @@ void main(){
    if(d>.01){
     gCarve=0.; float lit=exp(-dens(p+L*.22)*3.2); gCarve=1.;
     vec3 c=vec3(.004,.009,.011)+uCol*lit*lit*.2+vec3(.8,1.,1.)*pow(lit,8.)*.06;
-    c+=vec3(1.,.2,.015)*max((fa.z-fa.x)*uBlink,(fa.w-fa.y)*uSmile)*smoothstep(-.06,.08,p.z)*smoothstep(.42,.2,p.z)*.55*fl;
+    c+=vec3(1.,.2,.015)*max((fa.z-fa.x)*uBlink,(fa.w-fa.y)*uSmile)*smoothstep(-.06,.08,p.z)*(1.-smoothstep(.2,.42,p.z))*.55*fl;
     float al=1.-exp(-d*st*13.);
     acc+=T*al*c; T*=1.-al;
    }
-   float em=max(fa.x*uBlink,fa.y*uSmile)*smoothstep(.24,.02,p.z)*smoothstep(-.2,-.05,p.z);
+   float em=max(fa.x*uBlink,fa.y*uSmile)*(1.-smoothstep(.02,.24,p.z))*smoothstep(-.2,-.05,p.z);
    acc+=T*em*mix(vec3(1.,.42,.07),vec3(1.,.1,.008),smoothstep(-.06,.2,p.z))*fl*st*11.;
    if(T<.02)break; t+=st;
   }
@@ -352,7 +353,12 @@ void main(){
   const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: Math.min(innerWidth, innerHeight) < 700 ? 0 : 4 }));
   composer.addPass(new RenderPass(scene, camera));
   const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), .7, .35, .12);
+  // a pixel that comes out of the scene negative or not-a-number (some mobile GPUs) would be smeared by the bloom into dark blots: clean it first
+  const clean = new ShaderPass({ uniforms: { tDiffuse: { value: null } }, vertexShader: 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
+    fragmentShader: 'uniform sampler2D tDiffuse; varying vec2 vUv; void main(){ vec4 c=texture2D(tDiffuse,vUv); if(any(notEqual(c,c))) c=vec4(0.); gl_FragColor=clamp(c,0.,64.); }' });
+  composer.insertPass(clean, 1);
   composer.addPass(bloom); composer.addPass(new OutputPass());
+  const DBG = location.search; if (/[?&]nobloom/.test(DBG)) bloom.enabled = false;
 
   let W = 1, H = 1, D = 5;
   function size() {
@@ -395,7 +401,7 @@ void main(){
   const coarse = Math.min(innerWidth, innerHeight) < 700 || (matchMedia && matchMedia('(pointer:coarse)').matches);
   const qForce = /[?&]q=([012])/.exec(location.search);
   let tier = qForce ? +qForce[1] : coarse ? 1 : 2, qAvg = 16, qN = 0;
-  if ((navigator.deviceMemory && navigator.deviceMemory <= 2) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2)) tier = Math.min(tier, 0);
+  if (navigator.deviceMemory && navigator.deviceMemory <= 2) tier = Math.min(tier, 0);   // (iPhones report few cores on purpose, so cores alone no longer send a phone to the lowest tier; a slow device still steps down by its real frame time)
   let dbg = null;
   if (/[?&]fps/.test(location.search)) { dbg = document.createElement('div'); dbg.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:99;font:11px/1.4 monospace;color:#9f9;background:rgba(0,0,0,.7);padding:4px 7px;pointer-events:none'; document.body.appendChild(dbg); }
 
@@ -487,7 +493,9 @@ void main(){
       if (qN > 50 && qAvg > 24 && tier > 0) { tier--; qN = 0; qAvg = 16; lastKind = ''; }
     } else if (k !== lastKind) { qN = 0; qAvg = 16; }
     if (k !== lastKind) {
-      const pr = Math.min(devicePixelRatio || 1, isSmoke ? [.7, .85, 1][tier] : [1, 1.35, 1.75][tier]); renderer.setPixelRatio(pr); composer.setPixelRatio(pr); composer.setSize(W, H);
+      const base = isSmoke ? [.7, .85, 1][tier] : [1, 1.35, 1.75][tier];
+      // a phone screen is small, so it can afford its own sharpness: a pixel budget per tier instead of a flat ratio (about 2x on a phone at tier 1)
+      const pr = Math.min(devicePixelRatio || 1, coarse && !isSmoke ? Math.max(base, Math.sqrt([.75e6, 1.3e6, 2e6][tier] / (W * H))) : base); renderer.setPixelRatio(pr); composer.setPixelRatio(pr); composer.setSize(W, H);
       swGeo.setDrawRange(0, Math.floor(SN * [.3, .6, 1][tier])); bloom.enabled = tier > 0 || !isSmoke; smokeMat.uniforms.uN.value = [22, 32, 44][tier];
       document.documentElement.dataset.q = tier;
       if (dbg) dbg.dataset.t = tier;
