@@ -268,6 +268,10 @@ function start() {
         out.lit = sum / LT.length; out.cut = x > 0 && x < .02 ? .6 : 1; return out;
       };
       scene.userData.hideWord = () => { for (const l of LT) l.grp.visible = false; };
+      // everything the letters need (shaders, geometry, the soft cards' textures) is prepared before the clock starts: drawn once, unseen, at zero opacity.
+      // Otherwise the GPU builds it all the moment the letters first appear, and the spark writing the spiral freezes for that frame.
+      scene.userData.prewarm = () => { for (const l of LT) { l.grp.visible = true; l.plate.visible = l.halo.visible = l.mesh.visible = l.card.visible = l.tube.visible = true; } renderer.compile(scene, camera); };
+      scene.userData.prewarmDone = () => { for (const l of LT) { l.tube.visible = false; l.grp.visible = false; } };
     }
   } catch (e) { console.warn('wordmark', e); }
 
@@ -526,7 +530,9 @@ void main(){
       tubeMat.visible = !D.tube; hazeMat.visible = !D.haze; headMat.visible = !D.head; dustMat.visible = !D.dust; swMat.visible = !D.spark;
       if (D.bloom) bloom.enabled = false; clean.enabled = !D.clean; renderer.domElement.style.visibility = D.gl ? 'hidden' : '';
       if (D.clear) { scene.background.setRGB(0, 0, 0); } } }
+    const pw = state.t == null && warm === 1 && scene.userData.prewarm; if (pw) scene.userData.prewarm();
     composer.render();
+    if (pw) { scene.userData.prewarm = null; scene.userData.prewarmDone(); }
   }
   requestAnimationFrame(tick);
 }
