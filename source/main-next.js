@@ -166,9 +166,9 @@ function start() {
     const vb = wsvg.viewBox.baseVal, ex = vb.x + vb.width / 2, ey = vb.y + vb.height / 2, K = 12.786 * .2 / 380;
     const data = new SVGLoader().parse(new XMLSerializer().serializeToString(wsvg).replace(/currentColor/g, '#ffffff'));
     const LT = [], PEACH = new THREE.Color('#FFDCAA');
-    // the plate behind each letter keeps its shape and density; only its colour can follow the spiral (trial on next: ?pl=0 near-black, 1 darkest wine, 2 deep wine)
-    const PL = (() => { const q = (location.search.match(/[?&]pl=([0-2])/) || [])[1] || (() => { try { return localStorage.getItem('pl'); } catch (e) { return null; } })() || '1';
-      return { k: +q, f: [0, .006, .014][+q] }; })();
+    // the plate behind each letter keeps its shape and density; only its colour can follow the spiral (trial on next: ?pl=0 near-black, 1 darkest wine, 2 deep wine, 3 wine, 4 soft wine)
+    const PL = (() => { const q = (location.search.match(/[?&]pl=([0-4])/) || [])[1] || (() => { try { return localStorage.getItem('pl'); } catch (e) { return null; } })() || '1';
+      return { k: +q, f: [0, .006, .014, .028, .05][+q] }; })();
     const lv = `varying vec3 vN; varying vec3 vW; varying float vCap; varying vec2 vUv;
       void main(){ vUv=uv; vCap=abs(normal.z); vN=normalize(mat3(modelMatrix)*normal); vec4 w=modelMatrix*vec4(position,1.); vW=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }`;
     const lcommon = `uniform vec3 uPeach,uColor,uL1,uCam; uniform float uLit,uOp,uK1,uK2,uFace,uMode; varying vec3 vN; varying vec3 vW; varying float vCap;

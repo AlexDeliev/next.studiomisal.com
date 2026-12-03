@@ -554,9 +554,9 @@ body.gl .intro>p{color:var(--cream);opacity:calc(.9 - var(--p)*6);font-size:clam
   document.getElementById('year').textContent=new Date().getFullYear();
 })();
 </script>
-<script>addEventListener('DOMContentLoaded',function(){var pl=(location.search.match(/[?&]pl=([0-2])/)||[])[1]||(function(){try{return localStorage.getItem('pl')}catch(e){}})()||'1';
+<script>addEventListener('DOMContentLoaded',function(){var pl=(location.search.match(/[?&]pl=([0-4])/)||[])[1]||(function(){try{return localStorage.getItem('pl')}catch(e){}})()||'1';
 var st=document.createElement('style');st.textContent='#plpick{position:fixed;left:12px;bottom:12px;z-index:60;display:flex;gap:4px;font:500 11px/1 Montserrat,sans-serif;letter-spacing:.1em}#plpick span{align-self:center;margin-right:6px;color:rgba(255,241,222,.6)}#plpick button{all:unset;cursor:pointer;padding:8px 10px;border:1px solid rgba(255,241,222,.25);color:rgba(255,241,222,.7);background:rgba(10,6,8,.6)}#plpick button[aria-pressed=true]{color:#fff;border-color:#fff}';document.head.appendChild(st);
-var d=document.createElement('div');d.id='plpick';d.innerHTML='<span>LETTER SHADOW</span>';[['0','BLACK'],['1','DARKEST WINE'],['2','DEEP WINE']].forEach(function(k){var b=document.createElement('button');b.textContent=k[1];b.setAttribute('aria-pressed',k[0]===pl);b.onclick=function(){try{localStorage.setItem('pl',k[0])}catch(e){};location.href=location.pathname+'?pl='+k[0]};d.appendChild(b)});document.body.appendChild(d)})</script>
-<script src="js/app.js?v=20261203a" defer></script>
+var d=document.createElement('div');d.id='plpick';d.innerHTML='<span>LETTER SHADOW</span>';[['0','BLACK'],['1','DARKEST'],['2','DEEP'],['3','WINE'],['4','SOFT']].forEach(function(k){var b=document.createElement('button');b.textContent=k[1];b.setAttribute('aria-pressed',k[0]===pl);b.onclick=function(){try{localStorage.setItem('pl',k[0])}catch(e){};location.href=location.pathname+'?pl='+k[0]};d.appendChild(b)});document.body.appendChild(d)})</script>
+<script src="js/app.js?v=20261203b" defer></script>
 </body>
 </html>
