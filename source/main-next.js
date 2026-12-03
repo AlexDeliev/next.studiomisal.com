@@ -46,16 +46,23 @@ function start() {
     uIris: { value: 0 }, uEyeZ: { value: 0 }, uCurve: { value: ctex }, uSpark: { value: 1 } };
   const tubeMat = new THREE.ShaderMaterial({
     uniforms: U,
-    vertexShader: `uniform float uDepth; varying float vU;
-      void main(){ vec3 p=position; vU=uv.x; float r=length(p.xy);
+    vertexShader: `uniform float uDepth; uniform sampler2D uCurve; varying float vU; varying vec3 vN; varying vec3 vV;
+      void main(){ vec3 p=position; vU=uv.x;
+        float tp=1.-smoothstep(.9,.95,vU);                                                       // the tube thins out to its end like a drawn stroke, before it would run into its own ring
+        vec2 ctr=texture2D(uCurve,vec2(vU*${(1 - 1 / 2048).toFixed(6)}+${(.5 / 2048).toFixed(6)},.5)).xy;
+        p.xy=ctr+(p.xy-ctr)*tp; p.z*=tp; float r=length(p.xy);
         p.z-=uDepth*pow(max(0.,1.02-r),1.35);
-        gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.); }`,
-    fragmentShader: `uniform vec3 uColor; uniform float uGain,uF,uT,uPulse,uPulseA,uFlkW,uFlkA; varying float vU;
+        vec4 mv=modelViewMatrix*vec4(p,1.); vN=normalMatrix*normal; vV=-mv.xyz;
+        gl_Position=projectionMatrix*mv; }`,
+    fragmentShader: `uniform vec3 uColor; uniform float uGain,uF,uT,uPulse,uPulseA,uFlkW,uFlkA; varying float vU; varying vec3 vN; varying vec3 vV;
       void main(){ float w=abs(vU-${UE})/(1.-${UE}); if(w>uF||uGain<.004) discard;
         float d=uF-w, run=1.-smoothstep(1.,1.03,uF);
         float head=exp(-d*110.)*run, fresh=exp(-d*6.)*run;
         float flow=sin(w*150.-uT*1.4);
-        vec3 c=mix(uColor,vec3(1.,.95,.9),.18+head*.7)*uGain*(1.+head*1.1+fresh*.22+flow*.035);
+        float nv=abs(dot(normalize(vN),normalize(vV))), core=nv*nv*nv;                       // glass: the gas burns hottest where the tube faces the eye
+        vec3 glass=mix(uColor*vec3(1.,.62,.66), mix(uColor,vec3(1.,.93,.88),.4), core);       // deep saturated colour at the edge, near-white heat in the middle
+        vec3 c=mix(glass,vec3(1.,.95,.9),head*.7)*uGain*(1.+head*1.1+fresh*.22+flow*.035);
+        if(vU>.949) discard;
         c*=mix(.42,1.,smoothstep(.15,2.1,1./gl_FragCoord.w));   // right in front of the lens the tube softens instead of burning the frame white
         c*=1.+uPulseA*exp(-pow((w-uPulse)/.045,2.));                        // current running out along the line, now and then
         c*=1.-uFlkA*(1.-smoothstep(.0,.07,abs(w-uFlkW)));                     // a tired stretch of tube that stutters
@@ -188,13 +195,13 @@ function start() {
           return g*(1.-uLit*.5)+uPeach*uLit*(.3+.55*pow(1.-nv,1.3)); }
         if(uMode>.5){ float band=smoothstep(.55,1.,sin(reflect(-v,n).y*5.+vW.x*3.+vW.y*2.));                              // dark metal, lit from behind
           return vec3(.02,.014,.03)+uColor*(df*.7+rim*1.3+band*.22*(.3+uK2))+vec3(.2,.09,.55)*fr*.25+vec3(1.,.9,.85)*sp*2.5+uPeach*uLit*(1.-cap)*.9; }
-        return c+uPeach*uLit*(mix(.12,.52,cap)*uFace+(1.-uFace)*(1.-cap)*.95); }`;
+        vec3 pk=mix(uPeach,vec3(1.,.97,.92),.38*cap); return c+pk*uLit*(mix(.12,.52,cap)*uFace+(1.-uFace)*(1.-cap)*.95); }`;
     data.paths.forEach((path, i) => {
       const shapes = SVGLoader.createShapes(path); if (!shapes.length) return;
       let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
       shapes.forEach((s) => s.getPoints(10).forEach((p) => { x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x); y0 = Math.min(y0, p.y); y1 = Math.max(y1, p.y); }));
       const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, w = x1 - x0, h = y1 - y0, big = h * K > .2, dU = h * (big ? .1 : .16);
-      const geo = new THREE.ExtrudeGeometry(shapes, { depth: dU, bevelEnabled: true, bevelThickness: dU * .16, bevelSize: Math.min(.28, dU * .05), bevelOffset: -Math.min(.28, dU * .05), bevelSegments: 2, curveSegments: 14 });
+      const geo = new THREE.ExtrudeGeometry(shapes, { depth: dU, bevelEnabled: true, bevelThickness: dU * .16, bevelSize: Math.min(.28, dU * .05), bevelOffset: -Math.min(.28, dU * .05) + (big ? 0 : h * .012), bevelSegments: 2, curveSegments: 14 });
       geo.translate(-cx, -cy, -dU / 2); geo.scale(K, -K, K);
       const uni = { uPeach: { value: PEACH }, uColor: U.uColor, uL1: { value: hw }, uCam: { value: camera.position }, uLit: { value: 0 }, uOp: { value: 0 }, uK1: { value: 0 }, uK2: { value: 0 }, uFace: { value: 1 }, uMode: { value: 0 } };
       const mesh = new THREE.Mesh(geo, new THREE.ShaderMaterial({ uniforms: uni, side: THREE.DoubleSide, transparent: true, depthTest: true, depthWrite: true,
